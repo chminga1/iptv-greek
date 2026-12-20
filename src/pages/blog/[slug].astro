@@ -1,0 +1,209 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { siteConfig, whatsappLink } from '../../data/siteConfig';
+import { business } from '../../data/business';
+import { pillarOf } from '../../data/pillars';
+import { formatDate, getPublishedPosts, readingTime, relatedPosts, type BlogPost } from '../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+interface Props {
+  post: BlogPost;
+  all: BlogPost[];
+}
+
+const { post, all } = Astro.props;
+const { title, description, cluster, pubDate, updatedDate, author } = post.data;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const minutes = readingTime(post.body);
+const related = relatedPosts(post, all);
+const pillar = pillarOf(cluster);
+---
+
+<BaseLayout title={title} description={description} type="article" publishedTime={pubDate.toISOString()}>
+  <article>
+    <!-- Header -->
+    <header class="relative overflow-hidden border-b border-forest/10">
+      <div class="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
+      <div class="container-page relative pt-12 pb-14 md:pt-16 md:pb-16">
+        <nav aria-label="Breadcrumb" class="text-sm text-ink/60">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a href="/" class="hover:text-forest">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/blog" class="hover:text-forest">Blog</a></li>
+          </ol>
+        </nav>
+        <h1 class="mt-8 max-w-4xl text-4xl leading-[1.08] font-extrabold sm:text-5xl">{title}</h1>
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink/70 sm:text-xl">{description}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-ink/65">
+          <span class="flex items-center gap-2.5">
+            <span class="inline-flex size-9 items-center justify-center rounded-full bg-forest font-display font-bold text-mint">
+              {siteConfig.brand.logoMark}
+            </span>
+            <span class="font-semibold text-forest">{author}</span>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <Icon name="calendar" class="size-4" />
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          </span>
+          {
+            updatedDate && (
+              <span>
+                Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+              </span>
+            )
+          }
+          <span class="flex items-center gap-1.5"><Icon name="clock" class="size-4" /> {minutes} min read</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Body -->
+    <div class="container-page grid gap-12 py-14 md:py-20 lg:grid-cols-12">
+      <div class="min-w-0 lg:col-span-8">
+        {
+          toc.length > 0 && (
+            <details class="card mb-10 p-5 lg:hidden">
+              <summary class="cursor-pointer font-display font-bold text-forest">On this page</summary>
+              <ol class="mt-4 space-y-2 text-sm">
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`} class="text-ink/70 hover:text-forest">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )
+        }
+
+        <div class="prose-editorial">
+          <Content />
+        </div>
+
+        <!-- Link to the main page this article supports -->
+        <p class="mt-10 text-lg text-ink/80">
+          {pillar.articleLink.text}{' '}
+          <a href={pillar.path} class="font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 hover:text-forest-soft">{pillar.articleLink.label}</a>
+        </p>
+
+        <!-- Bottom CTA -->
+        <aside class="relative mt-14 overflow-hidden rounded-3xl bg-forest p-8 text-white sm:p-10">
+          <div class="bg-dots-light absolute inset-0"></div>
+          <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p class="font-display text-2xl font-bold">Try it free</p>
+              <p class="mt-2 max-w-md text-white/70">
+                Test the service on your own devices before you order. Request your trial on WhatsApp.
+              </p>
+            </div>
+            <div class="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">
+              <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold neon">Request Free Trial</a>
+              <a href="/pricing" class="btn btn-light">View Plans</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="hidden lg:col-span-4 lg:block">
+        <div class="sticky top-28 space-y-6">
+          {
+            toc.length > 0 && (
+              <nav class="card p-6" aria-label="Table of contents">
+                <p class="text-xs font-bold tracking-wider text-ink/50 uppercase">On this page</p>
+                <ol class="mt-4 space-y-1 border-l border-forest/10 text-sm" data-toc>
+                  {toc.map((h) => (
+                    <li>
+                      <a
+                        href={`#${h.slug}`}
+                        data-toc-link={h.slug}
+                        class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-ink/65 transition-colors hover:text-forest data-[active]:border-gold data-[active]:font-semibold data-[active]:text-forest"
+                      >
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )
+          }
+
+          <div class="relative overflow-hidden rounded-3xl bg-forest p-7 text-white">
+            <div class="absolute -top-10 -right-10 size-40 rounded-full bg-mint/20 blur-2xl"></div>
+            <div class="relative">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-bold text-forest-deep">
+                <Icon name="sparkles" class="size-3.5" /> Free trial
+              </span>
+              <p class="mt-5 font-display text-xl font-bold">See the quality on your own TV</p>
+              <ul class="mt-4 space-y-2 text-sm text-white/80">
+                {
+                  [business.trialLength && `${business.trialLength} access`, 'Test on your own devices', 'Request it on WhatsApp'].filter(Boolean).map((t) => (
+                    <li class="flex items-center gap-2">
+                      <Icon name="check" class="size-4 text-mint" stroke={2.5} /> {t}
+                    </li>
+                  ))
+                }
+              </ul>
+              <a
+                href={whatsappLink(siteConfig.contact.trialMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold neon mt-6 w-full"
+              >
+                <Icon name="whatsapp" class="size-4" /> Request on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="border-t border-forest/10 bg-white py-16 md:py-20">
+        <div class="container-page">
+          <div class="flex items-end justify-between gap-6">
+            <h2 class="text-3xl font-bold">Keep reading</h2>
+            <a href="/blog" class="btn btn-ghost shrink-0">
+              All articles <Icon name="arrow-right" class="size-4" />
+            </a>
+          </div>
+          <div class="mt-10 grid gap-6 md:grid-cols-2">
+            {related.map((p) => <BlogCard post={p} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<script>
+  // Highlight the current section in the table of contents.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  const targets = links
+    .map((l) => document.getElementById(l.dataset.tocLink ?? ''))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (links.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((l) => l.toggleAttribute('data-active', l.dataset.tocLink === entry.target.id));
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    targets.forEach((t) => observer.observe(t));
+  }
+</script>

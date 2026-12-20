@@ -1,0 +1,38 @@
+---
+import { siteConfig, whatsappLink } from '../data/siteConfig';
+import Icon from './Icon.astro';
+import PricingCard from './PricingCard.astro';
+import GuaranteeBanner from './GuaranteeBanner.astro';
+
+interface Props {
+  showGuarantee?: boolean;
+}
+
+const { showGuarantee = true } = Astro.props;
+const { devicePolicy } = siteConfig;
+---
+
+<div class="grid items-stretch gap-6 pt-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+  {siteConfig.pricing.map((plan) => <PricingCard plan={plan} />)}
+</div>
+
+<!-- Device rule + multi-screen note -->
+<div class="mt-12 flex flex-col items-start gap-5 rounded-3xl border border-gold/40 bg-gold-soft p-6 sm:flex-row sm:items-center sm:p-7">
+  <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white text-gold-deep shadow-card">
+    <Icon name="users" class="size-7" />
+  </span>
+  <div class="flex-1">
+    <p class="text-sm font-semibold text-ink/70">{devicePolicy.detail}</p>
+    <h3 class="mt-1 text-lg font-bold">{devicePolicy.multiScreenTitle}</h3>
+    <p class="mt-0.5 text-ink/75">{devicePolicy.multiScreenText}</p>
+  </div>
+  <a
+    href={whatsappLink(devicePolicy.multiScreenMessage)}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-forest shrink-0"
+  >
+    <Icon name="whatsapp" class="size-4" /> Text us on WhatsApp
+  </a>
+</div>
+{showGuarantee && <GuaranteeBanner />}

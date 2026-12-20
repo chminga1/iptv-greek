@@ -1,0 +1,372 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { business } from '../data/business';
+import { siteConfig, whatsappLink } from '../data/siteConfig';
+import { deviceGuides } from '../data/devices';
+import type { IconName } from '../data/icons';
+
+const { contact, pricing, forms } = siteConfig;
+const { responseTime, supportHours } = business;
+
+// The form is only shown when it can really send. See "Before launch" in the README.
+const formEnabled = forms.contactEndpoint !== '';
+if (!formEnabled) {
+  console.warn('[template] UNRESOLVED: the contact form is hidden because siteConfig.forms.contactEndpoint is empty.');
+}
+
+interface Channel {
+  icon: IconName;
+  title: string;
+  text: string;
+  action: string;
+  detail: string;
+  href: string;
+  primary: boolean;
+}
+
+const allChannels: Channel[] = [
+  {
+    icon: 'whatsapp',
+    title: 'WhatsApp',
+    text: 'Orders, trials and setup questions.',
+    action: 'Start chat',
+    detail: contact.whatsappDisplay,
+    href: whatsappLink(),
+    primary: true,
+  },
+  {
+    icon: 'telegram',
+    title: 'Telegram',
+    text: 'Prefer Telegram? Message our support handle.',
+    action: 'Open Telegram',
+    detail: contact.telegramHandle && `@${contact.telegramHandle}`,
+    href: `https://t.me/${contact.telegramHandle}`,
+    primary: false,
+  },
+  {
+    icon: 'mail',
+    title: 'Email',
+    text: 'For billing questions, invoices and partnerships.',
+    action: 'Send email',
+    detail: contact.email,
+    href: `mailto:${contact.email}`,
+    primary: false,
+  },
+];
+/** Email and Telegram appear once they are set in siteConfig.ts. */
+const channels = allChannels.filter((c) => c.detail);
+
+const highlights: { icon: IconName; title: string; text: string }[] = [
+  ...(supportHours ? [{ icon: 'clock' as const, title: 'Support hours', text: supportHours }] : []),
+  ...(responseTime ? [{ icon: 'zap' as const, title: 'Average reply time', text: responseTime }] : []),
+];
+
+/** Shown instead of the form while it is disabled. Every link does what it says. */
+const quickLinks: { label: string; text: string; icon: IconName; href: string }[] = [
+  { label: 'Free trial', text: 'Request a trial on WhatsApp', icon: 'sparkles', href: whatsappLink(contact.trialMessage) },
+  { label: 'Place an order', text: 'Choose a plan, then order on WhatsApp', icon: 'credit-card', href: '/pricing' },
+  { label: 'Support', text: 'Ask a question on WhatsApp', icon: 'headset', href: whatsappLink('Hi! I need some help, please.') },
+];
+
+const topics: { value: string; label: string; icon: IconName }[] = [
+  { value: 'trial', label: 'Free trial', icon: 'sparkles' },
+  { value: 'order', label: 'Place an order', icon: 'credit-card' },
+  { value: 'support', label: 'Support', icon: 'headset' },
+];
+
+const inputClass =
+  'mt-2 w-full rounded-2xl border border-forest/15 bg-canvas/60 px-4 py-3.5 text-ink placeholder:text-ink/40 transition focus:border-forest/40 focus:bg-white focus:ring-4 focus:ring-mint/40 focus:outline-none';
+const labelClass = 'block text-sm font-semibold text-forest';
+---
+
+<BaseLayout
+  title="Contact & Free Trial"
+  description="Request a free IPTV trial, place an order or ask our team a question on WhatsApp."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Talk to our team"
+    subtitle="Questions, orders, setup advice or a free trial: message us on WhatsApp."
+  >
+    {
+      responseTime && (
+        <p class="inline-flex items-center gap-2.5 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-white shadow-lift">
+          Average reply time: <span class="text-gold">{responseTime}</span>
+        </p>
+      )
+    }
+  </PageHero>
+
+  <!-- Quick actions -->
+  <section class="container-page pt-16" hidden={channels.length < 2 && !formEnabled}>
+    <ul class="grid gap-5 md:grid-cols-3">
+      {
+        channels.map((c) => (
+          <li>
+            <a
+              href={c.href}
+              target={c.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel={c.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+              class:list={[
+                'group flex h-full flex-col rounded-3xl p-7 transition duration-300 hover:-translate-y-1',
+                c.primary ? 'bg-forest text-white shadow-lift' : 'card hover:shadow-lift',
+              ]}
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class:list={[
+                    'inline-flex size-12 items-center justify-center rounded-2xl',
+                    c.primary ? 'bg-mint text-forest' : 'bg-mint-soft text-forest',
+                  ]}
+                >
+                  <Icon name={c.icon} class="size-6" />
+                </span>
+                {c.primary && (
+                  <span class="rounded-full bg-gold px-3 py-1 text-xs font-bold text-forest-deep">Recommended</span>
+                )}
+              </div>
+              <h2 class:list={['mt-6 text-xl font-bold', c.primary && '!text-white']}>{c.title}</h2>
+              <p class:list={['mt-1.5 flex-1 text-sm', c.primary ? 'text-white/70' : 'text-ink/65']}>{c.text}</p>
+              <p class:list={['mt-5 text-sm font-medium', c.primary ? 'text-mint' : 'text-forest']}>{c.detail}</p>
+              <span
+                class:list={[
+                  'mt-4 inline-flex items-center gap-1.5 text-sm font-semibold',
+                  c.primary ? 'text-gold' : 'text-forest',
+                ]}
+              >
+                {c.action}
+                <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Form -->
+  <section class="section">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow"><span class="size-1.5 rounded-full bg-gold"></span> Free trial & enquiries</p>
+        <h2 class="mt-5 text-3xl font-bold sm:text-4xl">{formEnabled ? 'Send us a message' : 'How can we help?'}</h2>
+        <p class="mt-4 text-lg text-ink/70">
+          {
+            formEnabled
+              ? "Fill in the form and we'll get back to you."
+              : 'Pick a topic. WhatsApp opens with a message ready to send.'
+          }
+        </p>
+        <ul class="mt-8 space-y-4">
+          {
+            highlights.map((i) => (
+              <li class="flex items-start gap-4">
+                <span class="icon-tile size-10 rounded-xl">
+                  <Icon name={i.icon} class="size-5" />
+                </span>
+                <div>
+                  <p class="font-semibold text-forest">{i.title}</p>
+                  <p class="text-sm text-ink/65">{i.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-8">
+        {
+          formEnabled ? (
+            <Fragment>
+              <form id="contact-form" class="card p-6 sm:p-10" data-endpoint={forms.contactEndpoint} novalidate>
+                <fieldset class="mb-8">
+                  <legend class={labelClass}>What can we help with?</legend>
+                  <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                    {
+                      topics.map((o, i) => (
+                        <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-forest/15 bg-canvas/60 px-4 py-3.5 text-sm font-semibold text-forest transition has-checked:border-forest has-checked:bg-forest has-checked:text-white">
+                          <input type="radio" name="topic" value={o.value} checked={i === 0} class="sr-only" />
+                          <Icon name={o.icon} class="size-5" />
+                          {o.label}
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label for="name" class={labelClass}>Full name</label>
+                    <input id="name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe" class={inputClass} />
+                  </div>
+                  <div>
+                    <label for="email" class={labelClass}>Email address</label>
+                    <input id="email" name="email" type="email" required autocomplete="email" placeholder="jane@example.com" class={inputClass} />
+                  </div>
+                  <div>
+                    <label for="whatsapp" class={labelClass}>
+                      WhatsApp number <span class="font-normal text-ink/50">(optional)</span>
+                    </label>
+                    <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 000 0000" class={inputClass} />
+                  </div>
+                  <div>
+                    <label for="device" class={labelClass}>Main device</label>
+                    <select id="device" name="device" class={inputClass}>
+                      {deviceGuides.map((d) => <option value={d.id}>{d.label}</option>)}
+                      <option value="other">Other / not sure</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="plan" class={labelClass}>Plan of interest</label>
+                    <select id="plan" name="plan" class={inputClass}>
+                      <option value="">Not decided yet</option>
+                      {pricing.map((p) => <option value={p.id}>{p.name}</option>)}
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="message" class={labelClass}>Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="5"
+                      required
+                      placeholder="Tell us a little about what you'd like to watch, or any questions you have…"
+                      class={inputClass}></textarea>
+                  </div>
+                </div>
+
+                <label class="mt-6 flex items-start gap-3 text-sm text-ink/70">
+                  <input type="checkbox" name="consent" required class="mt-0.5 size-4 rounded accent-forest" />
+                  I agree to be contacted by email or WhatsApp about my request.
+                </label>
+
+                {/* Honeypot field for basic spam protection */}
+                <div class="hidden" aria-hidden="true">
+                  <label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+                </div>
+
+                <p id="form-error" class="mt-6 hidden rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
+
+                <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <button type="submit" class="btn btn-gold btn-lg w-full sm:w-auto" data-submit>
+                    <span data-submit-label>Send request</span>
+                    <Icon name="send" class="size-4" />
+                  </button>
+                  {responseTime && <p class="text-xs text-ink/50">Average reply time: {responseTime}</p>}
+                </div>
+              </form>
+
+              <div id="form-success" hidden tabindex="-1" class="card p-10 text-center sm:p-14" role="status">
+                <span class="icon-tile mx-auto size-16 bg-forest text-mint">
+                  <Icon name="check" class="size-8" stroke={2.5} />
+                </span>
+                <h2 class="mt-6 text-3xl font-bold">Request received!</h2>
+                <p class="mx-auto mt-3 max-w-md text-ink/70">
+                  Thanks for reaching out. Your message has been sent. Prefer to chat?
+                </p>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-forest mt-8">
+                  <Icon name="whatsapp" class="size-4" /> Continue on WhatsApp
+                </a>
+              </div>
+            </Fragment>
+          ) : (
+            <ul class="grid gap-4">
+              {quickLinks.map((q) => (
+                <li>
+                  <a
+                    href={q.href}
+                    target={q.href.startsWith('http') ? '_blank' : undefined}
+                    rel={q.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    class="card card-hover group flex items-center gap-5 p-6 sm:p-7"
+                  >
+                    <span class="icon-tile shrink-0">
+                      <Icon name={q.icon} class="size-6" />
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block font-display text-lg font-bold text-forest">{q.label}</span>
+                      <span class="mt-1 block text-sm text-ink/70">{q.text}</span>
+                    </span>
+                    <Icon name="arrow-right" class="size-5 shrink-0 text-forest transition-transform group-hover:translate-x-1" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const success = document.querySelector<HTMLElement>('#form-success');
+  const errorBox = document.querySelector<HTMLElement>('#form-error');
+  const submitBtn = form?.querySelector<HTMLButtonElement>('[data-submit]');
+  const submitLabel = form?.querySelector<HTMLElement>('[data-submit-label]');
+
+  // Pre-fill from query string: /contact?plan=12-months or /contact?trial=1
+  if (form) {
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan');
+    const planSelect = form.elements.namedItem('plan');
+    if (plan && planSelect instanceof HTMLSelectElement && [...planSelect.options].some((o) => o.value === plan)) {
+      planSelect.value = plan;
+      const order = form.querySelector<HTMLInputElement>('input[name="topic"][value="order"]');
+      if (order) order.checked = true;
+    }
+    if (params.has('trial')) {
+      const trial = form.querySelector<HTMLInputElement>('input[name="topic"][value="trial"]');
+      if (trial) trial.checked = true;
+    }
+  }
+
+  function showError(message: string) {
+    if (!errorBox) return;
+    errorBox.textContent = message;
+    errorBox.classList.toggle('hidden', !message);
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    showError('');
+
+    if (!form.checkValidity()) {
+      const firstInvalid = form.querySelector<HTMLElement>(':invalid');
+      firstInvalid?.focus();
+      showError('Please fill in your name, a valid email, a message and accept to be contacted.');
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data['company']) return; // Honeypot triggered — silently ignore.
+    delete data['company'];
+
+    const endpoint = form.dataset.endpoint;
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending…';
+
+    try {
+      if (!endpoint) throw new Error('No contact endpoint configured');
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
+      form.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.focus();
+      }
+    } catch (err) {
+      console.error(err);
+      showError('Something went wrong sending your message. Please try again or contact us on WhatsApp.');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send request';
+    }
+  });
+</script>

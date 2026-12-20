@@ -1,0 +1,43 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  align?: 'center' | 'left';
+  /** Use on dark (forest) backgrounds. */
+  light?: boolean;
+  as?: 'h1' | 'h2';
+}
+
+const { eyebrow, title, subtitle, align = 'center', light = false, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']}>
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          'eyebrow',
+          light && '!border-white/15 !bg-white/5 !text-mint',
+        ]}
+      >
+        <span class="size-1.5 rounded-full bg-gold" />
+        {eyebrow}
+      </p>
+    )
+  }
+  <Tag
+    class:list={[
+      'mt-5 text-3xl leading-[1.1] font-bold sm:text-4xl md:text-[2.75rem]',
+      light && '!text-white',
+    ]}
+  >
+    {title}
+  </Tag>
+  {
+    subtitle && (
+      <p class:list={['mt-5 text-lg leading-relaxed', light ? 'text-white/70' : 'text-ink/70']}>{subtitle}</p>
+    )
+  }
+  <slot />
+</div>

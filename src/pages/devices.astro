@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Accordion from '../components/Accordion.astro';
+import PillarGuides from '../components/PillarGuides.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { deviceGuides } from '../data/devices';
+import { pillarFaqs } from '../data/faqs';
+import { siteConfig, whatsappLink } from '../data/siteConfig';
+import type { IconName } from '../data/icons';
+
+const recommendations: { icon: IconName; title: string; name: string; text: string }[] = [
+  { icon: 'stick', title: 'Best value', name: 'Fire TV Stick 4K', text: 'Affordable, fast and plug-and-play with TiviMate.' },
+  { icon: 'tv', title: 'No extra hardware', name: 'Samsung / LG Smart TV', text: 'Use the TV you already own with IBO Player.' },
+  { icon: 'apple', title: 'Premium experience', name: 'Apple TV 4K', text: 'Silky interface and excellent 4K HEVC playback.' },
+];
+---
+
+<BaseLayout
+  title="Supported Devices & Setup Guides"
+  description="Step-by-step IPTV setup guides for Samsung & LG Smart TVs, Amazon Fire Stick, Android, iOS, Windows, macOS, MAG boxes and Apple TV."
+>
+  <PageHero
+    eyebrow="Devices"
+    title="Set up on any device in minutes"
+    subtitle="Choose your device below for the recommended player apps and a simple four-step setup guide. Stuck? Ask us on WhatsApp."
+  />
+
+  <section class="section">
+    <div class="container-page">
+      <!-- Tabs -->
+      <div
+        role="tablist"
+        aria-label="Choose your device"
+        class="mx-auto flex max-w-5xl snap-x gap-2 overflow-x-auto rounded-3xl border border-forest/10 bg-white p-2 shadow-card md:grid md:grid-cols-5"
+        data-device-tabs
+      >
+        {
+          deviceGuides.map((d, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${d.id}`}
+              aria-controls={`panel-${d.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-tab={d.id}
+              class="group flex shrink-0 snap-start items-center justify-center gap-2.5 rounded-2xl px-4 py-3.5 text-sm font-semibold text-ink/70 transition-colors hover:text-forest aria-selected:bg-forest aria-selected:text-white"
+            >
+              <Icon name={d.icon} class="size-5 text-forest-soft group-aria-selected:text-mint" />
+              <span class="whitespace-nowrap">{d.shortLabel}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Panels -->
+      <div class="mt-10">
+        {
+          deviceGuides.map((d, i) => (
+            <div
+              role="tabpanel"
+              id={`panel-${d.id}`}
+              aria-labelledby={`tab-${d.id}`}
+              tabindex="0"
+              hidden={i !== 0}
+              data-panel={d.id}
+              class="grid gap-6 lg:grid-cols-12"
+            >
+              <!-- Overview + apps -->
+              <div class="space-y-6 lg:col-span-5">
+                <div class="relative overflow-hidden rounded-3xl bg-forest p-7 text-white sm:p-8">
+                  <div class="bg-dots-light absolute inset-0" />
+                  <div class="relative">
+                    <div class="flex items-center justify-between">
+                      <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-mint/15 text-mint">
+                        <Icon name={d.icon} class="size-7" />
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-mint">
+                        <Icon name="clock" class="size-3.5" /> ~{d.setupTime}
+                      </span>
+                    </div>
+                    <h2 class="mt-6 text-2xl font-bold !text-white sm:text-3xl">{d.label}</h2>
+                    <p class="mt-3 text-white/75">{d.intro}</p>
+                  </div>
+                </div>
+
+                <div class="card p-7">
+                  <h3 class="flex items-center gap-2 text-lg font-bold">
+                    <Icon name="download" class="size-5 text-forest-soft" /> Recommended player apps
+                  </h3>
+                  <ul class="mt-5 space-y-3">
+                    {d.apps.map((app) => (
+                      <li class="flex items-start justify-between gap-3 rounded-2xl border border-forest/10 p-4">
+                        <div>
+                          <p class="font-semibold text-forest">{app.name}</p>
+                          <p class="mt-0.5 text-sm text-ink/65">{app.note}</p>
+                        </div>
+                        {app.recommended && (
+                          <span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-forest-deep">
+                            <Icon name="star" class="size-3 fill-forest-deep" /> Top pick
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Steps -->
+              <div class="card p-7 sm:p-9 lg:col-span-7">
+                <h3 class="text-2xl font-bold">Setup in 4 simple steps</h3>
+                <p class="mt-1 text-ink/65">Have your login details ready.</p>
+                <ol class="mt-8 space-y-6">
+                  {d.steps.map((step, s) => (
+                    <li class="relative flex gap-5">
+                      {s < d.steps.length - 1 && (
+                        <span class="absolute top-12 bottom-[-1.5rem] left-[1.375rem] w-px bg-forest/15" aria-hidden="true" />
+                      )}
+                      <span class="relative inline-flex size-11 shrink-0 items-center justify-center rounded-2xl bg-mint-soft font-display text-lg font-bold text-forest">
+                        {s + 1}
+                      </span>
+                      <div class="pt-1.5">
+                        <p class="font-display text-lg font-bold text-forest">{step.title}</p>
+                        <p class="mt-1 leading-relaxed text-ink/70">{step.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <div class="mt-9 flex items-start gap-3 rounded-2xl bg-gold-soft p-5">
+                  <Icon name="sparkles" class="mt-0.5 size-5 shrink-0 text-gold-deep" />
+                  <p class="text-sm text-ink/80">
+                    <strong class="text-forest">Pro tip:</strong> {d.tip}
+                  </p>
+                </div>
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={whatsappLink(`Hi! Can you help me set up IPTV on my ${d.label}?`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-forest"
+                  >
+                    <Icon name="whatsapp" class="size-4" /> Ask about setup
+                  </a>
+                  <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost neon">
+                    Request a free trial
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-forest/10 bg-white">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Not sure which device to use?"
+        title="Our quick recommendations"
+        subtitle="Already own one of these? Great — it'll work. Shopping for something new? Here's what we'd pick."
+      />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {
+          recommendations.map((r) => (
+            <div class="card card-hover p-7">
+              <span class="icon-tile">
+                <Icon name={r.icon} class="size-6" />
+              </span>
+              <p class="mt-5 text-xs font-bold tracking-wider text-gold-deep uppercase">{r.title}</p>
+              <h3 class="mt-1 text-xl font-bold">{r.name}</h3>
+              <p class="mt-2 text-ink/70">{r.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Devices FAQ -->
+  <section id="faq" class="section scroll-mt-20">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <SectionHeading
+          align="left"
+          eyebrow="Devices FAQ"
+          title="Questions about your device?"
+          subtitle="Straight answers about supported devices, apps and setup."
+        />
+        <a href={whatsappLink('Hi! I have a question about my device.')} target="_blank" rel="noopener noreferrer" class="btn btn-ghost mt-8">
+          <Icon name="whatsapp" class="size-4" /> Ask setup support
+        </a>
+      </div>
+      <div class="lg:col-span-8">
+        <Accordion id="devices-faq" items={pillarFaqs.devices} openFirst />
+      </div>
+    </div>
+  </section>
+
+  <PillarGuides pillar="devices" title="More help with setup" subtitle="Detailed walkthroughs for your screen." />
+
+  <CtaBanner />
+</BaseLayout>
+
+<script>
+  const tablist = document.querySelector<HTMLElement>('[data-device-tabs]');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+
+  function activate(id: string, focus = false, updateHash = true) {
+    const tab = tabs.find((t) => t.dataset.tab === id);
+    if (!tab) return;
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    if (focus) tab.focus();
+    if (updateHash) history.replaceState(null, '', `#${id}`);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab.dataset.tab ?? ''));
+    tab.addEventListener('keydown', (e) => {
+      let next = -1;
+      if (e.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      activate(tabs[next]?.dataset.tab ?? '', true);
+    });
+  });
+
+  // Deep-link support: /devices#fire-stick
+  const initial = window.location.hash.slice(1);
+  if (tablist && initial) activate(initial, false, false);
+  window.addEventListener('hashchange', () => activate(window.location.hash.slice(1), false, false));
+</script>

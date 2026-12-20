@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import type { PillarId } from '../data/pillars';
+import { getPillarPosts } from '../utils/blog';
+
+interface Props {
+  pillar: PillarId;
+  title: string;
+  subtitle: string;
+}
+
+const { pillar, title, subtitle } = Astro.props;
+const posts = (await getPillarPosts(pillar)).slice(0, 4);
+---
+
+{
+  posts.length > 0 && (
+    <section class="section border-y border-forest/10 bg-white">
+      <div class="container-page grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <SectionHeading align="left" eyebrow="Guides" title={title} subtitle={subtitle} />
+        </div>
+        <ul class="space-y-4 lg:col-span-8">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`} class="card card-hover group flex items-center gap-5 p-6 sm:p-7">
+                <span class="min-w-0 flex-1">
+                  <span class="block font-display text-lg font-bold text-forest sm:text-xl">{post.data.title}</span>
+                  <span class="mt-2 block text-sm leading-relaxed text-ink/70">{post.data.description}</span>
+                </span>
+                <Icon name="arrow-right" class="size-5 shrink-0 text-forest transition-transform group-hover:translate-x-1" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

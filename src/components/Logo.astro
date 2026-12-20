@@ -1,0 +1,26 @@
+---
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  /** Use the light variant on dark backgrounds. */
+  light?: boolean;
+}
+
+const { light = false } = Astro.props;
+const { brand } = siteConfig;
+---
+
+<a href="/" class="group inline-flex items-center gap-2.5" aria-label={`${brand.name} — home`}>
+  <span
+    class:list={[
+      'relative inline-flex size-9 items-center justify-center rounded-xl font-display text-lg font-extrabold transition-transform duration-300 group-hover:rotate-[-6deg]',
+      light ? 'bg-mint text-forest' : 'bg-forest text-mint',
+    ]}
+  >
+    {brand.logoMark}
+    <span class="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-gold ring-2 ring-canvas"></span>
+  </span>
+  <span class:list={['font-display text-xl font-bold tracking-tight', light ? 'text-white' : 'text-forest']}>
+    {brand.logoText}<span class={light ? 'text-mint' : 'text-gold'}>{brand.logoAccent}</span>
+  </span>
+</a>

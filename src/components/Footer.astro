@@ -1,0 +1,101 @@
+---
+import { siteConfig, whatsappLink } from '../data/siteConfig';
+import { business } from '../data/business';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const { brand, contact, footer } = siteConfig;
+const { paymentMethods, supportHours, responseTime } = business;
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden bg-forest text-white/80">
+  <div class="bg-dots-light pointer-events-none absolute inset-0"></div>
+  <div class="container-page relative py-16 md:py-20">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <Logo light />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">{brand.description}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-light">
+            <Icon name="whatsapp" class="size-4 text-mint" /> WhatsApp
+          </a>
+          {
+            contact.telegramHandle && (
+              <a href={`https://t.me/${contact.telegramHandle}`} target="_blank" rel="noopener noreferrer" class="btn btn-light">
+                <Icon name="telegram" class="size-4 text-mint" /> Telegram
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5">
+        {
+          footer.columns.map((col) => (
+            <div>
+              <h3 class="font-display text-sm font-semibold tracking-wide text-mint uppercase">{col.title}</h3>
+              <ul class="mt-4 space-y-3 text-sm">
+                {col.links.filter((link) => link.href).map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
+                      rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      class="text-white/70 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="font-display text-sm font-semibold tracking-wide text-mint uppercase">Support</h3>
+        <ul class="mt-4 space-y-3 text-sm">
+          {
+            contact.email && (
+              <li class="flex items-center gap-2.5">
+                <Icon name="mail" class="size-4 text-mint" />
+                <a href={`mailto:${contact.email}`} class="hover:text-white">{contact.email}</a>
+              </li>
+            )
+          }
+          <li class="flex items-center gap-2.5">
+            <Icon name="whatsapp" class="size-4 text-mint" />
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="hover:text-white">{contact.whatsappDisplay}</a>
+          </li>
+          {
+            supportHours && (
+              <li class="flex items-center gap-2.5">
+                <Icon name="clock" class="size-4 text-mint" />
+                <span>{supportHours}</span>
+              </li>
+            )
+          }
+          {responseTime && <li class="text-xs text-white/60">Average reply time: {responseTime}</li>}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 border-t border-white/10 pt-8">
+      {
+        paymentMethods.length > 0 && (
+          <ul class="mb-6 flex flex-wrap gap-2" aria-label="Accepted payment methods">
+            {paymentMethods.map((m) => (
+              <li class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-white/70">{m}</li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="flex flex-col gap-3 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+        <p>&copy; {year} {brand.name}. All rights reserved.</p>
+        <p class="max-w-2xl md:text-right">{footer.disclaimer}</p>
+      </div>
+    </div>
+  </div>
+</footer>

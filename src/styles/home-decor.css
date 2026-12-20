@@ -1,0 +1,138 @@
+/* ------------------------------------------------------------------
+   Home page background decorations (imported by pages/index.astro only).
+
+   Everything is painted with gradients on the section itself plus its
+   ::before / ::after, so no extra markup is needed. Pseudo-elements sit at
+   z-index -1 inside an isolated section: above the section background,
+   always behind the content.
+   ------------------------------------------------------------------ */
+.decor {
+  --decor-gold: 201 168 95;       /* #C9A85F */
+  --decor-champagne: 227 211 167; /* #E3D3A7 */
+  --decor-green: 31 59 45;        /* #1F3B2D */
+  --decor-off-white: #f7f8f3;
+  --decor-soft-green: #e4eee3;
+
+  /* Deep green sweep, drawn for the top-right corner. */
+  --decor-sweep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 620' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='150' y1='0' x2='620' y2='520' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%231F3B2D'/%3E%3Cstop offset='1' stop-color='%23123B29'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='330' y1='0' x2='620' y2='400' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%232F5743'/%3E%3Cstop offset='1' stop-color='%23123B29'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='130' y1='0' x2='620' y2='540' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23E3D3A7'/%3E%3Cstop offset='.5' stop-color='%23C9A85F'/%3E%3Cstop offset='1' stop-color='%23E3D3A7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 0C110 165 285 180 365 300 435 405 495 570 620 612V0Z' fill='%23E4EEE3'/%3E%3Cpath d='M150 0C190 120 330 130 400 230 470 330 500 470 620 520V0Z' fill='url(%23a)'/%3E%3Cpath d='M330 0C360 90 470 110 520 200 560 280 570 370 620 400V0Z' fill='url(%23b)'/%3E%3Cpath d='M134 0C176 132 318 144 388 242 458 344 490 486 620 538' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M330 0C360 90 470 110 520 200 560 280 570 370 620 400' stroke='%23C9A85F' stroke-opacity='.55'/%3E%3Cpath d='M92 0C142 150 300 160 375 270 446 375 490 530 620 578' stroke='%23C9A85F' stroke-opacity='.35'/%3E%3Cg fill='%23C9A85F'%3E%3Ccircle cx='388' cy='242' r='5'/%3E%3Ccircle cx='205' cy='106' r='2.5'/%3E%3Ccircle cx='520' cy='200' r='3'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Deep green wave, drawn for the bottom-left corner. */
+  --decor-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 300' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='40' x2='620' y2='300' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23123B29'/%3E%3Cstop offset='1' stop-color='%231F3B2D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0C85 45 95 130 125 175 175 235 330 200 450 250 520 278 570 292 620 300H0Z' fill='%23E4EEE3'/%3E%3Cpath d='M0 50C56 76 64 150 88 200 126 266 290 232 400 264 470 284 520 296 560 300H0Z' fill='url(%23a)'/%3E%3Cpath d='M0 34C64 64 72 142 98 190 138 250 296 218 408 252 480 274 540 292 592 300' stroke='%23C9A85F' stroke-width='2'/%3E%3Cpath d='M0 130C30 150 34 205 60 240 100 284 220 268 320 300' stroke='%23C9A85F' stroke-opacity='.5'/%3E%3Cg fill='%23C9A85F'%3E%3Ccircle cx='98' cy='190' r='4'/%3E%3Ccircle cx='408' cy='252' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Pale organic shape with a fine gold edge, drawn for the top-right corner. */
+  --decor-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 420' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='520' y1='0' x2='180' y2='300' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23D5E5D5'/%3E%3Cstop offset='1' stop-color='%23E4EEE3' stop-opacity='.5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M90 0C120 100 250 90 320 170 390 255 400 350 520 385V0Z' fill='url(%23a)'/%3E%3Cpath d='M72 0C104 114 240 104 308 182 378 268 390 366 520 403' stroke='%23C9A85F' stroke-opacity='.65' stroke-width='1.5'/%3E%3Cpath d='M250 0C276 66 366 70 410 130 448 186 456 240 520 262' stroke='%23C9A85F' stroke-opacity='.4'/%3E%3Cg fill='%23C9A85F' fill-opacity='.8'%3E%3Ccircle cx='308' cy='182' r='4'/%3E%3Ccircle cx='410' cy='130' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgb(var(--decor-gold) / 0.2);
+}
+
+.decor::before,
+.decor::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: no-repeat center / 100% 100%;
+}
+
+/* ---------- Hero: deep green sweep (top right) + wave (bottom left) ---------- */
+.decor-hero {
+  background-color: var(--decor-off-white);
+  background-image:
+    /* warm light around the call-to-action buttons */
+    radial-gradient(34rem 20rem at 24% 80%, rgb(var(--decor-champagne) / 0.42), transparent 70%),
+    /* green glow behind the TV mockup */
+    radial-gradient(46rem 34rem at 70% 50%, rgb(168 205 178 / 0.5), transparent 70%),
+    linear-gradient(to bottom, transparent 70%, #fff);
+}
+.decor-hero::before {
+  content: "";
+  /* Phones: only the tip of the sweep shows, inside the top padding. */
+  top: -150px;
+  right: 0;
+  width: 240px;
+  aspect-ratio: 1;
+  background-image: var(--decor-sweep);
+}
+.decor-hero::after {
+  content: "";
+  bottom: 0;
+  left: -40px;
+  width: 270px;
+  aspect-ratio: 62 / 30;
+  background-image: var(--decor-wave);
+}
+
+/* ---------- Pale corner shapes on the other sections ---------- */
+.decor-tr::before,
+.decor-tl::before,
+.decor-bl::before,
+.decor-br::before {
+  content: "";
+  width: 180px;
+  aspect-ratio: 52 / 42;
+  background-image: var(--decor-soft);
+}
+.decor-tr::before { top: 0; right: 0; }
+.decor-tl::before { top: 0; left: 0; transform: scaleX(-1); }
+.decor-bl::before { bottom: 0; left: 0; transform: scale(-1); }
+.decor-br::before { bottom: 0; right: 0; transform: scaleY(-1); }
+
+/* ---------- Ambient light & off-white → white transitions ---------- */
+.decor-white {
+  background-image:
+    radial-gradient(50rem 26rem at 50% 45%, rgb(228 238 227 / 0.65), transparent 70%),
+    linear-gradient(to bottom, transparent 75%, var(--decor-off-white));
+}
+.decor-pale {
+  background-image:
+    radial-gradient(60rem 34rem at 50% 55%, rgb(228 238 227 / 0.9), transparent 70%),
+    linear-gradient(to bottom, var(--decor-off-white), transparent 25%, transparent 75%, #fff);
+}
+/* Warm light behind a centred call-to-action at the bottom of a section. */
+.decor-cta {
+  background-image:
+    radial-gradient(26rem 13rem at 50% calc(100% - 9rem), rgb(var(--decor-champagne) / 0.4), transparent 70%),
+    radial-gradient(60rem 30rem at 50% 45%, rgb(228 238 227 / 0.75), transparent 70%);
+}
+
+@media (min-width: 48rem) {
+  .decor-hero::before { top: 0; width: 340px; }
+  .decor-tr::before,
+  .decor-tl::before,
+  .decor-bl::before,
+  .decor-br::before { width: 300px; }
+}
+
+@media (min-width: 64rem) {
+  .decor-hero::before { width: 440px; }
+  .decor-hero::after {
+    /* Keeps the tall part of the wave in the page gutter, clear of the text. */
+    left: clamp(-80px, calc(50vw - 720px), 0px);
+    width: 560px;
+  }
+}
+
+@media (min-width: 80rem) {
+  .decor-hero::before { width: 620px; }
+  .decor-tr::before,
+  .decor-tl::before,
+  .decor-bl::before,
+  .decor-br::before { width: 440px; }
+
+  /* Mirrored deep green wave, only where the side margins are wide enough. */
+  .decor-wave-end::after {
+    content: "";
+    right: 0;
+    bottom: 0;
+    width: 480px;
+    aspect-ratio: 62 / 30;
+    background-image: var(--decor-wave);
+    transform: scaleX(-1);
+  }
+}
+
+@media (min-width: 100rem) {
+  .decor-hero::before { width: 720px; }
+}

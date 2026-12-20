@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getPublishedPosts } from '../../utils/blog';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Blog — IPTV Guides & Tips"
+  description="Practical IPTV guides: device setup walkthroughs, internet speed advice, buying tips and fixes for buffering and common issues."
+>
+  <PageHero
+    eyebrow="Guides & tips"
+    title="The streaming handbook"
+    subtitle="Clear, practical advice for getting the best picture on every screen — written by the people who answer your support messages."
+  />
+
+  <section class="section !pt-14">
+    <div class="container-page">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {posts.map((post) => <BlogCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import { business } from '../data/business';
+import { whatsappLink } from '../data/siteConfig';
+import Icon from './Icon.astro';
+---
+
+<a
+  href={whatsappLink()}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group fixed right-5 bottom-5 z-40 flex items-center gap-3 rounded-full bg-forest py-2 pr-2 pl-2 text-white shadow-lift ring-1 ring-mint/30 transition-all duration-300 hover:pr-5 sm:right-6 sm:bottom-6"
+  aria-label="Chat with support on WhatsApp"
+>
+  <span class="relative inline-flex size-11 items-center justify-center rounded-full bg-mint text-forest">
+    <Icon name="whatsapp" class="size-6" />
+    <span class="absolute top-0 right-0 size-3 rounded-full bg-gold ring-2 ring-forest"></span>
+  </span>
+  <span class="hidden max-w-0 overflow-hidden text-sm leading-tight whitespace-nowrap transition-all duration-300 group-hover:max-w-48 sm:block">
+    <span class="block font-semibold">Chat with support</span>
+    <span class="block text-xs text-mint">{business.responseTime ? `Average reply: ${business.responseTime}` : 'On WhatsApp'}</span>
+  </span>
+</a>

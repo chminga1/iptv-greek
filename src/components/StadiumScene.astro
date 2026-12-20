@@ -1,0 +1,131 @@
+---
+/**
+ * Pure SVG night-match stadium scene (no external images).
+ * Fills its parent; pass a unique `id` when several scenes share a page.
+ */
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className = 'absolute inset-0 size-full' } = Astro.props;
+
+// Outer pitch trapezoid (broadcast camera perspective).
+const top = { l: 50, r: 270, y: 92 };
+const bottom = { l: 0, r: 320, y: 180 };
+
+// Mowing stripes converging towards the far touchline.
+const stripeCount = 12;
+const stripes = Array.from({ length: stripeCount }, (_, i) => {
+  const tw = (top.r - top.l) / stripeCount;
+  const bw = (bottom.r - bottom.l) / stripeCount;
+  const t1 = top.l + i * tw;
+  const b1 = bottom.l + i * bw;
+  return { points: `${t1},${top.y} ${t1 + tw},${top.y} ${b1 + bw},${bottom.y} ${b1},${bottom.y}`, light: i % 2 === 0 };
+});
+
+// Players: [x, y, team]. Size scales with depth.
+const roster: [number, number, 'home' | 'away'][] = [
+  [96, 104, 'home'], [132, 112, 'away'], [168, 101, 'home'], [205, 109, 'away'], [236, 99, 'home'],
+  [78, 132, 'away'], [122, 140, 'home'], [176, 128, 'away'], [214, 146, 'home'], [256, 134, 'away'],
+  [148, 158, 'home'], [196, 166, 'away'], [62, 162, 'home'], [276, 160, 'away'],
+];
+const players = roster.map(([x, y, team]) => {
+  const r = 1.1 + ((y - top.y) / (bottom.y - top.y)) * 1.7;
+  return { x, y, r, fill: team === 'home' ? '#EEF7F0' : '#D6A85F' };
+});
+
+const boards = Array.from({ length: 11 }, (_, i) => ({ x: 46 + i * 20.7, gold: i % 3 === 1 }));
+---
+
+<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" class={className} aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#061710" />
+      <stop offset="1" stop-color="#123D2C" />
+    </linearGradient>
+    <linearGradient id={`${id}-grass`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b6b3d" />
+      <stop offset="1" stop-color="#2f9a57" />
+    </linearGradient>
+    <radialGradient id={`${id}-flood`} cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe9" stop-opacity="0.95" />
+      <stop offset="0.25" stop-color="#fff3d1" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#fff3d1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id={`${id}-haze`} cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id={`${id}-shade`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0.45" />
+      <stop offset="0.3" stop-color="#000" stop-opacity="0" />
+      <stop offset="0.62" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000" stop-opacity="0.7" />
+    </linearGradient>
+    <pattern id={`${id}-crowd`} width="4" height="3.4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="3.4" fill="#0f2219" />
+      <circle cx="1" cy="1" r="0.75" fill="#A8D5B5" fill-opacity="0.35" />
+      <circle cx="3" cy="2.6" r="0.75" fill="#D6A85F" fill-opacity="0.35" />
+      <circle cx="3" cy="0.8" r="0.55" fill="#ffffff" fill-opacity="0.18" />
+    </pattern>
+  </defs>
+
+  <!-- Sky & roof -->
+  <rect width="320" height="180" fill={`url(#${id}-sky)`} />
+  <path d="M0 26 L320 26 L320 40 L0 40 Z" fill="#081a12" />
+  <g fill="#fff6dc" fill-opacity="0.8">
+    {Array.from({ length: 24 }, (_, i) => <circle cx={8 + i * 13.2} cy="36" r="0.7" />)}
+  </g>
+
+  <!-- Stands -->
+  <rect x="0" y="40" width="320" height="140" fill={`url(#${id}-crowd)`} />
+  <g stroke="#06130d" stroke-opacity="0.8" stroke-width="0.8">
+    <line x1="0" y1="56" x2="320" y2="56" />
+    <line x1="0" y1="72" x2="320" y2="72" />
+  </g>
+
+  <!-- Advertising boards -->
+  <rect x="44" y="86.5" width="232" height="5.5" fill="#0b2a1e" />
+  {
+    boards.map((b) => (
+      <rect x={b.x} y="87.3" width="18" height="3.9" rx="0.6" fill={b.gold ? '#D6A85F' : '#A8D5B5'} fill-opacity={b.gold ? 0.9 : 0.55} />
+    ))
+  }
+
+  <!-- Pitch -->
+  <polygon points={`${top.l},${top.y} ${top.r},${top.y} ${bottom.r},${bottom.y} ${bottom.l},${bottom.y}`} fill={`url(#${id}-grass)`} />
+  {stripes.filter((s) => s.light).map((s) => <polygon points={s.points} fill="#ffffff" fill-opacity="0.06" />)}
+
+  <!-- Pitch markings -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.7">
+    <polygon points="58,95 262,95 306,174 14,174" />
+    <line x1="160" y1="95" x2="160" y2="174" />
+    <ellipse cx="160" cy="130" rx="30" ry="10" />
+    <polygon points="50.8,108 80,108 68,160 21.8,160" />
+    <polygon points="269.2,108 240,108 252,160 298.2,160" />
+  </g>
+  <circle cx="160" cy="130" r="0.9" fill="#ffffff" fill-opacity="0.8" />
+
+  <!-- Players -->
+  {
+    players.map((p) => (
+      <g>
+        <ellipse cx={p.x + p.r * 0.6} cy={p.y + p.r * 0.15} rx={p.r * 1.3} ry={p.r * 0.38} fill="#000" fill-opacity="0.35" />
+        <rect x={p.x - p.r * 0.6} y={p.y - p.r * 2.7} width={p.r * 1.2} height={p.r * 2.6} rx={p.r * 0.5} fill={p.fill} />
+        <circle cx={p.x} cy={p.y - p.r * 3.25} r={p.r * 0.52} fill="#f1d9bf" />
+      </g>
+    ))
+  }
+  <circle cx="183" cy="129" r="1.15" fill="#ffffff" />
+
+  <!-- Floodlights & atmosphere -->
+  <g>
+    <rect x="18" y="8" width="16" height="7" rx="1" fill="#fffbe9" fill-opacity="0.9" />
+    <rect x="286" y="8" width="16" height="7" rx="1" fill="#fffbe9" fill-opacity="0.9" />
+    <circle cx="26" cy="12" r="46" fill={`url(#${id}-flood)`} />
+    <circle cx="294" cy="12" r="46" fill={`url(#${id}-flood)`} />
+  </g>
+  <rect width="320" height="180" fill={`url(#${id}-haze)`} />
+  <rect width="320" height="180" fill={`url(#${id}-shade)`} />
+</svg>

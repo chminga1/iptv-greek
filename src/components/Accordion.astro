@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+
+export interface AccordionItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: readonly AccordionItem[];
+  /** Unique prefix for element ids when several accordions share a page. */
+  id: string;
+  /** Open the first item on load. */
+  openFirst?: boolean;
+}
+
+const { items, id, openFirst = false } = Astro.props;
+---
+
+<div class="divide-y divide-forest/10 overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-card" data-accordion>
+  {
+    items.map((item, i) => {
+      const open = openFirst && i === 0;
+      return (
+        <div data-accordion-item data-search={`${item.question} ${item.answer}`.toLowerCase()}>
+          <h3 class="text-base">
+            <button
+              type="button"
+              id={`${id}-trigger-${i}`}
+              aria-controls={`${id}-panel-${i}`}
+              aria-expanded={open ? 'true' : 'false'}
+              data-accordion-trigger
+              class="flex w-full items-center justify-between gap-6 px-6 py-5 text-left font-display text-base font-semibold text-forest transition-colors hover:bg-canvas/60 sm:px-7 sm:text-lg"
+            >
+              <span>{item.question}</span>
+              <span class="accordion-icon inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-mint-soft text-forest transition-transform duration-300">
+                <Icon name="plus" class="size-4" stroke={2.25} />
+              </span>
+            </button>
+          </h3>
+          <div
+            id={`${id}-panel-${i}`}
+            role="region"
+            aria-labelledby={`${id}-trigger-${i}`}
+            class="accordion-panel"
+          >
+            <div>
+              <p class="px-6 pb-6 text-[15px] leading-relaxed text-ink/75 sm:px-7">{item.answer}</p>
+            </div>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-accordion-trigger]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!expanded));
+    });
+  });
+</script>

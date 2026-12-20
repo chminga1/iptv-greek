@@ -1,0 +1,379 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import PricingGrid from '../components/PricingGrid.astro';
+import Accordion from '../components/Accordion.astro';
+import BlogCard from '../components/BlogCard.astro';
+import StadiumScene from '../components/StadiumScene.astro';
+import { siteConfig } from '../data/siteConfig';
+import { business } from '../data/business';
+import { pillarFaqs } from '../data/faqs';
+import { getPillarPosts, getPublishedPosts } from '../utils/blog';
+import type { IconName } from '../data/icons';
+import '../styles/home-decor.css';
+
+const { guarantee, trustPoints, heroBadge } = business;
+const { liveChannels, vodTitles, catchUpDays } = business.catalogue;
+
+const features: { icon: IconName; title: string; text: string; stat: string }[] = [
+  {
+    icon: 'tv',
+    title: 'Live TV & On Demand',
+    text: `${liveChannels} live channels and ${vodTitles} movies & series in one subscription.`,
+    stat: 'Live + VOD',
+  },
+  {
+    icon: 'sparkles',
+    title: '4K / FHD Quality',
+    text: 'Cinema-grade 4K UHD and Full HD encoded in HEVC for a sharper picture at lower bandwidth.',
+    stat: 'HEVC · HDR',
+  },
+  {
+    icon: 'whatsapp',
+    title: 'Simple WhatsApp Ordering',
+    text: 'Choose your plan, order in the chat and receive your login details from our team.',
+    stat: 'Order by chat',
+  },
+  {
+    icon: 'calendar',
+    title: 'Full EPG Guide',
+    text: `A TV guide for your channels, plus ${catchUpDays}-day catch-up on supported channels.`,
+    stat: `${catchUpDays}-day catch-up`,
+  },
+];
+
+const devices: { id: string; icon: IconName; name: string; text: string }[] = [
+  { id: 'smart-tv', icon: 'tv', name: 'Smart TV', text: 'Samsung & LG via IBO Player — no extra box needed.' },
+  { id: 'fire-stick', icon: 'stick', name: 'Amazon Fire Stick', text: 'Best-value 4K streaming with TiviMate.' },
+  { id: 'mobile', icon: 'smartphone', name: 'Android & iOS', text: 'Watch on phones & tablets, at home or on the go.' },
+  { id: 'computer', icon: 'laptop', name: 'Windows & Mac', text: 'Native desktop players or VLC in minutes.' },
+  { id: 'mag-apple-tv', icon: 'box', name: 'Apple TV / MAG', text: 'Remote-first, cable-box feel for the whole family.' },
+];
+
+/** Three articles: the ones supporting this page first, then the newest others. Shown newest first. */
+const allPosts = await getPublishedPosts();
+const homePosts = await getPillarPosts('home');
+const guideIds = new Set([...homePosts, ...allPosts].map((p) => p.id));
+const shownIds = [...guideIds].slice(0, 3);
+const guides = allPosts.filter((p) => shownIds.includes(p.id));
+---
+
+<BaseLayout>
+  <!-- ======================================================================
+       1. HERO
+       ====================================================================== -->
+  <section class="decor decor-hero">
+    <div class="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_65%)]"></div>
+
+    <div class="container-page relative grid items-center gap-16 pt-12 pb-20 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-28">
+      <!-- Left column -->
+      <div class="lg:col-span-6 xl:col-span-5">
+        <p class="inline-flex items-center gap-2 rounded-full bg-forest/10 px-4 py-2 text-xs font-semibold text-forest sm:text-sm">
+          <Icon name="star" class="size-4 fill-gold text-gold" />
+          {heroBadge}
+        </p>
+
+        <h1 class="mt-7 text-[2.6rem] leading-[1.04] font-extrabold sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
+          Ultra-Smooth <span class="relative whitespace-nowrap">
+            <span class="relative z-10">4K Live TV</span>
+            <span class="absolute inset-x-0 bottom-1.5 h-3 rounded-full bg-gold/45 sm:h-4"></span>
+          </span>
+          &amp; Cinema on Every Screen
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/70 sm:text-xl">
+          Order easily on WhatsApp. Stream {liveChannels} live channels and {vodTitles} movies &amp; series in
+          crystal-clear 4K — on your TV, phone, tablet or laptop.
+        </p>
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={siteConfig.navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-lg bg-forest text-white shadow-sm hover:bg-forest-soft">
+            Get Started <Icon name="arrow-right" class="size-4" />
+          </a>
+          <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg neon font-bold text-forest">
+            <Icon name="play" class="size-4 fill-current" /> Start Free Trial
+          </a>
+        </div>
+
+        <ul class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium text-forest">
+          {
+            trustPoints.map((item, i) => (
+              <li class="flex items-center gap-2">
+                {i > 0 && <span class="-ml-2.5 mr-1 hidden size-1 rounded-full bg-forest/25 sm:block" aria-hidden="true" />}
+                <Icon name="check-circle" class="size-[18px] text-forest-soft" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Right column: TV + phone mockup -->
+      <div class="relative lg:col-span-6 xl:col-span-7" aria-label="Live stream shown on a smart TV and a smartphone" role="img">
+        <div class="relative mx-auto max-w-[680px] pr-[9%] pb-14 sm:pb-16">
+          <!-- Smart TV -->
+          <div class="relative">
+            <div class="rounded-[14px] bg-[#0b0f0d] p-[5px] shadow-[0_40px_80px_-30px_rgb(11_42_30/0.55)] ring-1 ring-black/40 sm:p-[6px]">
+              <div class="relative aspect-video overflow-hidden rounded-[9px] bg-forest-deep">
+                <StadiumScene id="tv-scene" />
+
+                <!-- Top overlays -->
+                <div class="absolute inset-x-0 top-0 flex items-start justify-between p-[3.2%]">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="inline-flex items-center gap-1 rounded bg-red-600 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white sm:text-[11px]">
+                        <span class="size-1.5 animate-pulse-dot rounded-full bg-white"></span> LIVE
+                      </span>
+                      <span class="rounded bg-gold px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-forest-deep sm:text-[11px]">4K UHD</span>
+                    </div>
+                    <div class="flex items-stretch overflow-hidden rounded-md text-[9px] font-bold text-white shadow-lg sm:text-xs">
+                      <span class="bg-forest px-1.5 py-1 sm:px-2">NCY</span>
+                      <span class="bg-white px-1.5 py-1 text-forest tabular-nums sm:px-2">2 – 1</span>
+                      <span class="bg-forest px-1.5 py-1 sm:px-2">HBR</span>
+                      <span class="bg-black/60 px-1.5 py-1 text-mint tabular-nums sm:px-2">67:12</span>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2 py-1 text-[9px] font-semibold text-white backdrop-blur sm:text-[11px]">
+                    <span class="size-1.5 rounded-full bg-mint"></span> On Air
+                  </span>
+                </div>
+
+                <!-- Bottom: channel bar + controls -->
+                <div class="absolute inset-x-0 bottom-0 p-[3.2%]">
+                  <div class="flex items-center gap-2 sm:gap-3">
+                    <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-md bg-mint font-display text-[10px] font-extrabold text-forest sm:size-9 sm:text-xs">S1</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-[8px] font-semibold tracking-widest text-mint uppercase sm:text-[10px]">Sports HD 1 · European League</p>
+                      <p class="truncate font-display text-xs font-bold text-white sm:text-base">North City vs Harbor FC</p>
+                    </div>
+                    <span class="hidden shrink-0 rounded-md bg-white/10 px-2 py-1 text-[10px] text-white/80 backdrop-blur md:block">Next · Post-Match 21:00</span>
+                  </div>
+                  <div class="mt-2 flex items-center gap-2 text-white sm:mt-3 sm:gap-3">
+                    <Icon name="pause" class="size-3.5 fill-current sm:size-4" />
+                    <Icon name="history" class="hidden size-4 sm:block" />
+                    <div class="relative h-1 flex-1 rounded-full bg-white/25">
+                      <div class="absolute inset-y-0 left-0 w-[84%] rounded-full bg-gold"></div>
+                      <span class="absolute top-1/2 left-[84%] size-2 -translate-1/2 rounded-full bg-white ring-2 ring-gold sm:size-2.5"></span>
+                    </div>
+                    <span class="text-[9px] font-bold text-red-400 sm:text-[11px]">● LIVE</span>
+                    <Icon name="volume" class="hidden size-4 sm:block" />
+                    <Icon name="sliders" class="hidden size-4 sm:block" />
+                    <Icon name="maximize" class="size-3.5 sm:size-4" />
+                  </div>
+                </div>
+
+                <!-- Glass reflection -->
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/12 via-transparent to-transparent"></div>
+              </div>
+            </div>
+            <!-- Stand -->
+            <div class="mx-auto h-7 w-[3.5%] min-w-2 bg-gradient-to-b from-[#1a1f1c] to-[#3a403c] sm:h-9"></div>
+            <div class="mx-auto h-2 w-[34%] rounded-full bg-gradient-to-r from-[#2a302c] via-[#5b625d] to-[#2a302c] shadow-[0_8px_16px_-6px_rgb(0_0_0/0.45)]"></div>
+            <div class="mx-auto mt-1 h-3 w-[60%] rounded-[50%] bg-forest/10 blur-md"></div>
+          </div>
+
+          <!-- Smartphone -->
+          <div class="absolute right-0 bottom-0 w-[23%] max-w-[158px] min-w-[92px]">
+            <div class="rounded-[1.6rem] bg-[#0b0f0d] p-[5px] shadow-[0_30px_60px_-20px_rgb(11_42_30/0.6)] ring-1 ring-white/10 sm:rounded-[2rem] sm:p-[6px]">
+              <div class="relative flex aspect-[9/19] flex-col overflow-hidden rounded-[1.3rem] bg-forest-deep sm:rounded-[1.65rem]">
+                <!-- Status bar + island -->
+                <div class="relative flex shrink-0 items-center justify-between px-3 pt-2 text-[7px] font-semibold text-white sm:px-4 sm:text-[9px]">
+                  <span>9:41</span>
+                  <span class="absolute top-1.5 left-1/2 h-3 w-[34%] -translate-x-1/2 rounded-full bg-black sm:h-4"></span>
+                  <span class="flex items-center gap-0.5">
+                    <Icon name="signal" class="size-2 sm:size-2.5" stroke={2.5} />
+                    <Icon name="wifi" class="size-2 sm:size-2.5" stroke={2.5} />
+                    <Icon name="battery" class="size-2.5 sm:size-3" stroke={2} />
+                  </span>
+                </div>
+
+                <!-- Video -->
+                <div class="relative mt-2.5 aspect-video shrink-0 overflow-hidden sm:mt-3">
+                  <StadiumScene id="phone-scene" />
+                  <div class="absolute top-1 left-1 flex gap-0.5 sm:top-1.5 sm:left-1.5">
+                    <span class="rounded-sm bg-red-600 px-1 text-[6px] font-bold text-white sm:text-[7px]">LIVE</span>
+                    <span class="rounded-sm bg-gold px-1 text-[6px] font-bold text-forest-deep sm:text-[7px]">4K</span>
+                  </div>
+                  <div class="absolute inset-x-1 bottom-1 flex items-center gap-1 sm:inset-x-1.5">
+                    <Icon name="pause" class="size-2 fill-white text-white" />
+                    <div class="h-0.5 flex-1 rounded-full bg-white/30">
+                      <div class="h-full w-[84%] rounded-full bg-gold"></div>
+                    </div>
+                    <Icon name="maximize" class="size-2 text-white" />
+                  </div>
+                </div>
+
+                <!-- Info -->
+                <div class="flex min-h-0 flex-1 flex-col overflow-hidden px-2.5 pt-2 sm:px-3 sm:pt-3">
+                  <p class="text-[6px] font-semibold tracking-widest text-mint uppercase sm:text-[7px]">Sports HD 1</p>
+                  <p class="font-display text-[9px] leading-tight font-bold text-white sm:text-[11px]">North City 2 – 1 Harbor FC</p>
+                  <div class="mt-1.5 flex items-center gap-1">
+                    <span class="inline-flex items-center gap-0.5 rounded-full bg-mint/15 px-1.5 py-0.5 text-[6px] font-semibold text-mint sm:text-[7px]">
+                      <span class="size-1 rounded-full bg-mint"></span> On Air
+                    </span>
+                    <span class="rounded-full bg-white/10 px-1.5 py-0.5 text-[6px] text-white/70 sm:text-[7px]">HEVC</span>
+                  </div>
+                  <p class="mt-2.5 text-[6px] font-semibold tracking-widest text-white/50 uppercase sm:mt-3 sm:text-[7px]">Up next</p>
+                  <ul class="mt-1 space-y-1">
+                    {
+                      [
+                        { t: '21:00', n: 'Post-Match Show' },
+                        { t: '21:30', n: 'Bay Hawks vs Iron Bulls' },
+                        { t: '23:00', n: 'Late Night Highlights' },
+                      ].map((r) => (
+                        <li class="flex items-center gap-1.5 rounded-md bg-white/5 px-1.5 py-1 text-[6px] text-white/80 sm:text-[7.5px]">
+                          <span class="font-semibold text-gold tabular-nums">{r.t}</span>
+                          <span class="truncate">{r.n}</span>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                  <div class="mt-auto mb-2 flex justify-center">
+                    <span class="h-[3px] w-1/3 rounded-full bg-white/40"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       2. CORE FEATURES PREVIEW
+       ====================================================================== -->
+  <section class="section decor decor-cta decor-bl border-t bg-white">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Why viewers switch"
+        title="Built for great streaming, end to end"
+        subtitle="Everything a great TV experience needs, nothing it doesn't."
+      />
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          features.map((f) => (
+            <article class="card card-hover group flex flex-col p-7">
+              <span class="icon-tile transition-colors duration-300 group-hover:bg-forest group-hover:text-mint">
+                <Icon name={f.icon} class="size-6" />
+              </span>
+              <h3 class="mt-6 text-xl font-bold">{f.title}</h3>
+              <p class="mt-2 flex-1 leading-relaxed text-ink/70">{f.text}</p>
+              <p class="mt-6 inline-flex w-fit rounded-full bg-gold-soft px-3 py-1 text-xs font-bold text-gold-deep">{f.stat}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="mt-12 flex flex-col items-center gap-4">
+        <a href="/features" class="btn btn-ghost btn-lg group">
+          See more features <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+        <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg neon font-bold text-forest">
+          <Icon name="play" class="size-4 fill-current" /> Start Free Trial
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3. PRICING PREVIEW
+       ====================================================================== -->
+  <section id="pricing" class="section decor decor-pale decor-tr">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Simple, honest pricing"
+        title="Pick a plan. Save more the longer you stay."
+        subtitle={['Every plan includes live TV, the on-demand library, 4K quality and WhatsApp support.', guarantee && `${guarantee.title}.`].filter(Boolean).join(' ')}
+      />
+      <div class="mt-16">
+        <PricingGrid showGuarantee={false} />
+      </div>
+      <div class="mt-14 text-center">
+        <a href="/pricing" class="btn btn-ghost btn-lg group">
+          Compare all plans &amp; features <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. SUPPORTED DEVICES PREVIEW
+       ====================================================================== -->
+  <section class="section decor decor-white decor-br border-y bg-white">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Watch on any screen"
+        title="One subscription. Every device in your home."
+        subtitle="Set up in minutes with our step-by-step guides."
+      />
+      <ul class="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+        {
+          devices.map((d) => (
+            <li class="last:col-span-2 md:last:col-span-1">
+              <a href={`/devices#${d.id}`} class="card card-hover group flex h-full flex-col items-center p-6 text-center">
+                <span class="icon-tile size-14 transition-colors duration-300 group-hover:bg-forest group-hover:text-mint">
+                  <Icon name={d.icon} class="size-7" />
+                </span>
+                <h3 class="mt-5 text-base font-bold sm:text-lg">{d.name}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink/65">{d.text}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-12 text-center">
+        <a href="/devices" class="btn btn-ghost btn-lg group">
+          See all devices &amp; setup guides <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. FAQ PREVIEW
+       ====================================================================== -->
+  <section class="section decor decor-cta decor-tl decor-wave-end">
+    <div class="container-page mx-auto max-w-4xl">
+      <SectionHeading
+        eyebrow="FAQ"
+        title="Questions, answered"
+        subtitle="The essentials about the service. Anything else? Ask us on WhatsApp."
+      />
+      <div class="mt-12">
+        <Accordion id="home-faq" items={pillarFaqs.home} openFirst />
+      </div>
+      <div class="mt-12 flex flex-col items-center gap-4">
+        <a href="/faq" class="btn btn-ghost btn-lg group">
+          See more FAQs <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+        <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg neon font-bold text-forest">
+          <Icon name="play" class="size-4 fill-current" /> Start Free Trial
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. GUIDES & STREAMING TIPS 
+       ====================================================================== -->
+  <section class="section decor decor-white decor-tr border-t bg-white">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Blog"
+        title="Guides & Streaming Tips"
+        subtitle="Setup walkthroughs, buying advice and fixes for common streaming issues."
+      />
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        {
+          guides.map((post) => <BlogCard post={post} />)
+        }
+      </div>
+      <div class="mt-12 text-center">
+        <a href="/blog" class="btn btn-ghost btn-lg group">
+          See all articles <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+import { formatPrice, perMonth, planOrderLink, savingsPercent, siteConfig, type Plan } from '../data/siteConfig';
+import Icon from './Icon.astro';
+
+interface Props {
+  plan: Plan;
+}
+
+const { plan } = Astro.props;
+const savings = savingsPercent(plan);
+const dark = plan.highlighted;
+const { devicePolicy } = siteConfig;
+const features = [`Up to ${devicePolicy.devices} devices · 1 watching at a time`, ...plan.features];
+const waLink = planOrderLink(plan);
+---
+
+<article
+  class:list={[
+    'relative flex h-full flex-col rounded-3xl p-7 transition duration-300 hover:-translate-y-1',
+    dark
+      ? 'bg-forest text-white shadow-lift ring-1 ring-forest lg:-my-4 lg:py-11'
+      : 'card hover:shadow-lift',
+  ]}
+>
+  {
+    plan.badge && (
+      <span
+        class:list={[
+          'absolute -top-3.5 left-7 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide uppercase',
+          dark ? 'bg-gold text-forest-deep shadow-md shadow-gold/30' : 'bg-mint text-forest',
+        ]}
+      >
+        {dark && <Icon name="star" class="size-3.5 fill-forest-deep" />}
+        {plan.badge}
+      </span>
+    )
+  }
+
+  <header class="flex items-start justify-between gap-3">
+    <div>
+      <h3 class:list={['text-xl font-bold', dark && '!text-white']}>{plan.name}</h3>
+    </div>
+    {
+      savings > 0 && (
+        <span
+          class:list={[
+            'shrink-0 rounded-full px-2.5 py-1 text-xs font-bold',
+            dark ? 'bg-mint/15 text-mint' : 'bg-gold-soft text-gold-deep',
+          ]}
+        >
+          Save {savings}%
+        </span>
+      )
+    }
+  </header>
+
+  <div class="mt-6 flex items-end gap-1.5">
+    <span class:list={['font-display text-5xl font-extrabold tracking-tight', dark ? 'text-white' : 'text-forest']}>
+      {formatPrice(plan.price)}
+    </span>
+  </div>
+  <p class:list={['mt-2 text-sm', dark ? 'text-white/70' : 'text-ink/60']}>
+    {
+      plan.months === 1 ? (
+        '1 month of access'
+      ) : (
+        <>
+          Just <strong class:list={dark ? 'text-gold' : 'text-forest'}>{formatPrice(perMonth(plan))}/mo</strong> · {plan.months} months of access
+        </>
+      )
+    }
+  </p>
+
+  <hr class:list={['my-6', dark ? 'border-white/10' : 'border-forest/10']} />
+
+  <ul class="flex-1 space-y-3 text-sm">
+    {
+      features.map((f) => (
+        <li class="flex items-start gap-3">
+          <span
+            class:list={[
+              'mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full',
+              dark ? 'bg-mint/15 text-mint' : 'bg-mint-soft text-forest',
+            ]}
+          >
+            <Icon name="check" class="size-3.5" stroke={2.5} />
+          </span>
+          <span class={dark ? 'text-white/85' : 'text-ink/80'}>{f}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-8 grid gap-2.5">
+    <a href={waLink} target="_blank" rel="noopener noreferrer" class:list={['btn btn-lg w-full', dark ? 'btn-gold' : 'btn-forest']}>
+      {plan.ctaLabel}
+      <Icon name="arrow-right" class="size-4" />
+    </a>
+    <a
+      href={waLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        'inline-flex items-center justify-center gap-2 py-1.5 text-sm font-medium transition-colors',
+        dark ? 'text-mint hover:text-white' : 'text-ink/60 hover:text-forest',
+      ]}
+    >
+      <Icon name="whatsapp" class="size-4" /> Order via WhatsApp
+    </a>
+  </div>
+</article>

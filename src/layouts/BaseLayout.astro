@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import { siteConfig } from '../data/siteConfig';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppWidget from '../components/WhatsAppWidget.astro';
+
+interface Props {
+  /** Page title. Omit on the home page to use the default title. */
+  title?: string;
+  description?: string;
+  /** Root-relative or absolute URL of the social sharing image. */
+  image?: string;
+  type?: 'website' | 'article';
+  /** ISO date for article pages. */
+  publishedTime?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.brand.description,
+  image = siteConfig.seo.ogImage,
+  type = 'website',
+  publishedTime,
+  noindex = false,
+} = Astro.props;
+
+const { brand, seo } = siteConfig;
+const fullTitle = title ? seo.titleTemplate.replace('%s', title) : seo.defaultTitle;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageUrl = new URL(image, site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#123D2C" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={seo.locale} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    {seo.twitterHandle && <meta name="twitter:site" content={seo.twitterHandle} />}
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh">
+    <a
+      href="#main"
+      class="sr-only z-[60] rounded-full bg-forest px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >Skip to content</a
+    >
+    <Navbar />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppWidget />
+  </body>
+</html>

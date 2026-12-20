@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Accordion from '../components/Accordion.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { faqCategories } from '../data/faqs';
+import { business } from '../data/business';
+import { whatsappLink } from '../data/siteConfig';
+
+const total = faqCategories.reduce((n, c) => n + c.items.length, 0);
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Answers to common IPTV support questions: contacting us, login problems, the TV guide, buffering, internet speed and VPNs."
+>
+  <PageHero
+    eyebrow="Help centre"
+    title="Frequently asked questions"
+    subtitle={`${total} answers on support, login and streaming quality. Search below or jump to a category.`}
+  >
+    <div class="w-full max-w-xl">
+      <label for="faq-search" class="sr-only">Search frequently asked questions</label>
+      <div class="relative">
+        <Icon name="search" class="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-ink/40" />
+        <input
+          id="faq-search"
+          type="search"
+          placeholder="Search e.g. “login”, “buffering”, “VPN”…"
+          autocomplete="off"
+          class="w-full rounded-full border border-forest/15 bg-white py-4 pr-5 pl-13 text-base text-ink shadow-card placeholder:text-ink/40 focus:border-forest/40 focus:ring-4 focus:ring-mint/40 focus:outline-none"
+        />
+      </div>
+      <p id="faq-count" class="mt-3 text-center text-sm text-ink/55" aria-live="polite"></p>
+    </div>
+  </PageHero>
+
+  <section class="section !pt-14">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <!-- Category nav -->
+      <aside class="min-w-0 lg:col-span-3">
+        <nav aria-label="FAQ categories" class="lg:sticky lg:top-28">
+          <p class="text-xs font-bold tracking-wider text-ink/50 uppercase">Categories</p>
+          <ul class="mt-4 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+            {
+              faqCategories.map((c) => (
+                <li class="shrink-0">
+                  <a
+                    href={`#${c.id}`}
+                    class="flex items-center gap-3 rounded-2xl border border-forest/10 bg-white px-4 py-3 text-sm font-semibold text-forest transition-colors hover:border-forest/25"
+                  >
+                    <Icon name={c.icon} class="size-4 text-forest-soft" />
+                    <span class="flex-1">{c.title}</span>
+                    <span class="rounded-full bg-mint-soft px-2 py-0.5 text-xs">{c.items.length}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-6 hidden rounded-3xl bg-forest p-6 text-white lg:block">
+            <p class="font-display text-lg font-bold">Still need help?</p>
+            <p class="mt-1 text-sm text-white/70">{business.responseTime ? `Average reply time: ${business.responseTime}.` : 'Ask our team on WhatsApp.'}</p>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-gold mt-5 w-full">
+              <Icon name="whatsapp" class="size-4" /> Chat on WhatsApp
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Categories -->
+      <div class="min-w-0 space-y-14 lg:col-span-9">
+        {
+          faqCategories.map((c) => (
+            <section id={c.id} data-faq-category aria-labelledby={`${c.id}-title`}>
+              <div class="mb-5 flex items-center gap-3">
+                <span class="icon-tile size-10 rounded-xl">
+                  <Icon name={c.icon} class="size-5" />
+                </span>
+                <h2 id={`${c.id}-title`} class="text-2xl font-bold">
+                  {c.title}
+                </h2>
+              </div>
+              <Accordion id={`faq-${c.id}`} items={c.items} />
+            </section>
+          ))
+        }
+
+        <p class="text-ink/70">
+          Looking for something else? See our{' '}
+          <a href="/pricing#faq" class="font-semibold text-forest underline underline-offset-4">billing answers</a>{' '}
+          or our{' '}
+          <a href="/devices#faq" class="font-semibold text-forest underline underline-offset-4">device and app answers</a>.
+        </p>
+
+        <div id="faq-empty" hidden class="card p-10 text-center">
+          <span class="icon-tile mx-auto">
+            <Icon name="search" class="size-6" />
+          </span>
+          <p class="mt-5 font-display text-xl font-bold text-forest">No matching questions</p>
+          <p class="mt-2 text-ink/65">Try a different keyword, or ask our team directly.</p>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-forest mt-6">
+            <Icon name="whatsapp" class="size-4" /> Ask on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#faq-search');
+  const count = document.querySelector<HTMLElement>('#faq-count');
+  const empty = document.querySelector<HTMLElement>('#faq-empty');
+  const categories = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-category]'));
+
+  function filter(query: string) {
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let visible = 0;
+
+    categories.forEach((cat) => {
+      let catVisible = 0;
+      cat.querySelectorAll<HTMLElement>('[data-accordion-item]').forEach((item) => {
+        const haystack = item.dataset.search ?? '';
+        const match = terms.every((t) => haystack.includes(t));
+        item.hidden = !match;
+        if (match) catVisible++;
+        // Expand matches while searching so answers are immediately visible.
+        const trigger = item.querySelector<HTMLButtonElement>('[data-accordion-trigger]');
+        if (trigger && terms.length) trigger.setAttribute('aria-expanded', String(match));
+        if (trigger && !terms.length) trigger.setAttribute('aria-expanded', 'false');
+      });
+      cat.hidden = catVisible === 0;
+      visible += catVisible;
+    });
+
+    if (empty) empty.hidden = visible > 0;
+    if (count) count.textContent = terms.length ? `${visible} ${visible === 1 ? 'result' : 'results'} found` : '';
+  }
+
+  input?.addEventListener('input', () => filter(input.value));
+</script>

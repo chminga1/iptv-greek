@@ -1,0 +1,148 @@
+---
+import { siteConfig } from '../data/siteConfig';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const { nav, navCtas } = siteConfig;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string): boolean {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header id="site-header" class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300">
+  <div class="absolute inset-0 -z-10 bg-canvas/75 backdrop-blur-xl backdrop-saturate-150"></div>
+  <nav class="container-page flex h-[72px] items-center justify-between gap-6" aria-label="Main">
+    <Logo />
+
+    <ul class="hidden items-center gap-1 lg:flex">
+      {
+        nav.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={[
+                'relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+                isActive(link.href) ? 'bg-white text-forest shadow-card' : 'text-ink/70 hover:text-forest',
+              ]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden items-center gap-2.5 lg:flex">
+      <a href={navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost neon">{navCtas.trial.label}</a>
+      <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+        {navCtas.primary.label}
+        <Icon name="arrow-right" class="size-4" />
+      </a>
+    </div>
+
+    <button
+      type="button"
+      id="menu-toggle"
+      class="inline-flex size-11 items-center justify-center rounded-full border border-forest/15 bg-white text-forest lg:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+    >
+      <Icon name="menu" class="size-5" />
+    </button>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div data-menu-close class="absolute inset-0 bg-forest-deep/40 opacity-0 backdrop-blur-sm transition-opacity duration-300" data-menu-backdrop></div>
+    <div
+      data-menu-panel
+      class="absolute inset-y-0 right-0 flex w-full max-w-sm translate-x-full flex-col bg-canvas shadow-lift transition-transform duration-300"
+    >
+      <div class="flex h-[72px] items-center justify-between border-b border-forest/10 px-5">
+        <Logo />
+        <button
+          type="button"
+          data-menu-close
+          class="inline-flex size-11 items-center justify-center rounded-full border border-forest/15 bg-white text-forest"
+          aria-label="Close menu"
+        >
+          <Icon name="x" class="size-5" />
+        </button>
+      </div>
+      <ul class="flex-1 space-y-1 overflow-y-auto p-5">
+        {
+          nav.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={[
+                  'flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-semibold',
+                  isActive(link.href) ? 'bg-white text-forest shadow-card' : 'text-forest/80 hover:bg-white/70',
+                ]}
+              >
+                {link.label}
+                <Icon name="arrow-right" class="size-4 opacity-40" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="grid gap-3 border-t border-forest/10 p-5">
+        <a href={navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg neon">{navCtas.trial.label}</a>
+        <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">{navCtas.primary.label}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const panel = menu?.querySelector<HTMLElement>('[data-menu-panel]');
+  const backdrop = menu?.querySelector<HTMLElement>('[data-menu-backdrop]');
+
+  // Add a hairline border once the page scrolls.
+  const onScroll = () => header?.classList.toggle('border-forest/10', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  function setOpen(open: boolean, restoreFocus = true) {
+    if (!menu || !panel || !backdrop || !toggle) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      menu.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+        backdrop.classList.remove('opacity-0');
+      });
+      menu.querySelector<HTMLElement>('a')?.focus();
+    } else {
+      panel.classList.add('translate-x-full');
+      backdrop.classList.add('opacity-0');
+      window.setTimeout(() => menu.classList.add('hidden'), 300);
+      if (restoreFocus) toggle.focus();
+    }
+  }
+
+  // If the viewport grows to desktop width while the drawer is open, CSS hides the
+  // drawer — close it properly so the page doesn't stay scroll-locked ("frozen").
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  desktop.addEventListener('change', (e) => {
+    if (e.matches && toggle?.getAttribute('aria-expanded') === 'true') setOpen(false, false);
+  });
+
+  toggle?.addEventListener('click', () => setOpen(true));
+  menu?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  menu?.querySelectorAll('a').forEach((el) => el.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') setOpen(false);
+  });
+</script>
