@@ -9,10 +9,10 @@ interface Props {
 const { rating = 5, class: className = 'size-4' } = Astro.props;
 ---
 
-<div class="flex items-center gap-0.5 text-gold" role="img" aria-label={`Rated ${rating} out of 5`}>
+<div class="flex items-center gap-0.5 text-azure" role="img" aria-label={`Rated ${rating} out of 5`}>
   {
     Array.from({ length: 5 }, (_, i) => (
-      <Icon name="star" class:list={[className, i < rating ? 'fill-gold' : 'opacity-30']} />
+      <Icon name="star" class:list={[className, i < rating ? 'fill-azure' : 'opacity-30']} />
     ))
   }
 </div>

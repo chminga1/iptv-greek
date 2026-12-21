@@ -98,3 +98,35 @@ export const comparisonRows: { feature: string; us: string | boolean; cable: str
   { feature: 'International channels', us: `${countries} countries`, cable: 'Paid add-ons' },
   { feature: 'Support', us: 'WhatsApp', cable: 'Call-centre hours' },
 ];
+
+/**
+ * Optional editorial photography behind a section band.
+ *
+ * Drop a file in `public/` and give its root-relative path, e.g.
+ * '/bands/living-room.jpg'. Left empty, the band draws its vector fallback
+ * instead and no request is made — nothing breaks either way.
+ *
+ * Keep the subject calm and the frame uncluttered: the band renders it
+ * desaturated at about 10% presence, behind type and buttons.
+ */
+export const bandImages = {
+  /**
+   * Living-room scene behind "Why viewers switch". Rendered blurred,
+   * cooled and under an ice/sky veil, so the frame stays calm behind the
+   * heading and the cards. Empty = plain ice surface, no request.
+   */
+  whySwitch: '/images/why-switch-bg.jpg',
+
+  /**
+   * Every screen in one room, behind "Watch on any screen". Rendered with
+   * the clear treatment: the devices in the picture are the point, so it
+   * is barely blurred and sits under the lighter veil.
+   */
+  devices: '/images/devices-bg.jpg',
+
+  /** The catalogue wall behind the home hero. Empty = gradients only. */
+  hero: '/hero-wall.jpg',
+
+  /** Features -> pricing transition. Suits people watching a match together. */
+  ctaTransition: '',
+};

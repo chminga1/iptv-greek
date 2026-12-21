@@ -17,20 +17,20 @@ const { devicePolicy } = siteConfig;
 </div>
 
 <!-- Device rule + multi-screen note -->
-<div class="mt-12 flex flex-col items-start gap-5 rounded-3xl border border-gold/40 bg-gold-soft p-6 sm:flex-row sm:items-center sm:p-7">
-  <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white text-gold-deep shadow-card">
+<div class="mt-12 flex flex-col items-start gap-5 rounded-3xl border border-sky/40 bg-azure-soft p-6 sm:flex-row sm:items-center sm:p-7">
+  <span class="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white text-azure-ink shadow-card">
     <Icon name="users" class="size-7" />
   </span>
   <div class="flex-1">
-    <p class="text-sm font-semibold text-ink/70">{devicePolicy.detail}</p>
+    <p class="text-sm font-semibold text-slate/70">{devicePolicy.detail}</p>
     <h3 class="mt-1 text-lg font-bold">{devicePolicy.multiScreenTitle}</h3>
-    <p class="mt-0.5 text-ink/75">{devicePolicy.multiScreenText}</p>
+    <p class="mt-0.5 text-slate/75">{devicePolicy.multiScreenText}</p>
   </div>
   <a
     href={whatsappLink(devicePolicy.multiScreenMessage)}
     target="_blank"
     rel="noopener noreferrer"
-    class="btn btn-forest shrink-0"
+    class="btn btn-azure shrink-0"
   >
     <Icon name="whatsapp" class="size-4" /> Text us on WhatsApp
   </a>

@@ -1,6 +1,8 @@
-# IPTV Website Template — Editorial Green
+# IPTV Website Template — Editorial Azure
 
-A light-first, editorial-luxury IPTV service website built with **Astro 7** and **Tailwind CSS 4**.
+A light-first, editorial IPTV service website built with **Astro 7** and **Tailwind CSS 4**.
+
+Palette: ice white ground, azure for primary action, crisp sky blue accents, deep slate navy type.
 
 ## Quick start
 
@@ -18,11 +20,12 @@ npm run preview
 | Business facts: catalogue size, trial, delivery, payment methods, renewal, guarantee, support hours, server facts | `src/data/business.ts` |
 | Brand name, tagline, logo, contacts (email, WhatsApp, Telegram), plans, plan comparison, nav & footer links | `src/data/siteConfig.ts` |
 | Production domain (canonical / OpenGraph URLs) | `astro.config.mjs` → `site` |
-| Colours & fonts (design tokens) | `src/styles/global.css` → `@theme` |
+| Colours & fonts (design tokens) | `src/styles/global.css` → `@theme` (`navy*` type & dark surfaces, `azure*` action, `sky*` accent, `ice` background) |
 | Pillar pages, article clusters and how they link | `src/data/pillars.ts` |
 | FAQs (`pillarFaqs` per pillar page, `faqCategories` for `/faq`) | `src/data/faqs.ts` |
 | Device setup guides (tabs, apps, 4 steps) | `src/data/devices.ts` |
 | Features, channel categories, cable comparison | `src/data/content.ts` |
+| Optional photography behind a section band (empty = vector fallback, no request) | `src/data/content.ts` → `bandImages` |
 | Blog articles (Markdown) | `src/content/blog/*.md` |
 | Favicon / social image | `public/favicon.svg`, `public/og-image.png` (1200×630) |
 
@@ -45,7 +48,7 @@ The form pre-fills from `?plan=<plan-id>` and `?trial=1`.
 - [ ] `content.ts`: replace the sample channel counts and cable comparison figures
 - [ ] `devices.ts`: the Smart TV and MAG guides say your team loads the playlist or activates the box. Confirm or edit.
 - [ ] Contact form: connect an endpoint and send a real test, or keep the WhatsApp links
-- [ ] Terms and Privacy pages: create them, then add their URLs in the footer links
+- [ ] Terms, Privacy, Refund and About pages exist and are linked. Have a lawyer check Terms and Privacy for your jurisdiction: neither names a legal entity, a governing law or a liability position
 - [ ] Articles in `content/blog`: sample content, so rewrite them for the project
 - [ ] `astro.config.mjs`: real domain. `public/og-image.png`: new image (its text is part of the picture)
 
@@ -63,6 +66,12 @@ draft: false             # optional — drafts are excluded from the build
 ```
 
 Reading time is estimated from the word count, and the table of contents is generated from `##` headings.
+
+## Writing articles
+
+Every blog article follows [docs/BLOG-WRITING-SEO-STRATEGY.md](docs/BLOG-WRITING-SEO-STRATEGY.md):
+the keyword-to-published-article workflow, the writing rules, this project's conventions, and an
+appendix on how the pillar and cluster wiring works in the code.
 
 ## Pillars and clusters
 

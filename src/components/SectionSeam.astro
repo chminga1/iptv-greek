@@ -1,0 +1,60 @@
+---
+/**
+ * A section seam: a shallow ribbon of sky light laid over the boundary between
+ * two sections. It fades to nothing at both ends and towards the section it
+ * reaches into, so it reads as atmosphere rather than as a divider line.
+ *
+ * Decorative only. Give each seam on a page a unique `id`.
+ */
+interface Props {
+  id: string;
+  /** Which edge of the section it sits on. */
+  position?: 'top' | 'bottom';
+  /** Mirror the wave, so stacked seams do not repeat the same curve. */
+  flip?: boolean;
+  /** Ribbon strength. The brief's 0.14 is the default. */
+  opacity?: number;
+  class?: string;
+}
+
+const { id, position = 'top', flip = false, opacity = 0.14, class: className } = Astro.props;
+
+const fill = Math.min(0.3, Math.max(0.04, opacity));
+const crest = Math.min(0.4, fill * 1.6);
+---
+
+<div
+  class:list={['section-seam pointer-events-none select-none', `section-seam-${position}`, flip && 'section-seam-flip', className]}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="size-full" aria-hidden="true">
+    <defs>
+      <linearGradient id={`${id}-ribbon`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#38BDF8" stop-opacity={fill} />
+        <stop offset="0.55" stop-color="#3B82F6" stop-opacity={fill * 0.45} />
+        <stop offset="1" stop-color="#3B82F6" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- The body of the ribbon, washing down into the section -->
+    <path
+      d="M0 0 H1440 V46 C 1200 90, 960 22, 720 58 C 480 94, 240 14, 0 58 Z"
+      fill={`url(#${id}-ribbon)`}
+    />
+    <!-- Two crests, the second much fainter, so the horizon has depth -->
+    <path
+      d="M0 62 C 240 18, 480 98, 720 62 C 960 26, 1200 94, 1440 50"
+      fill="none"
+      stroke="#38BDF8"
+      stroke-opacity={crest}
+      stroke-width="1.25"
+    />
+    <path
+      d="M0 88 C 260 48, 520 114, 760 82 C 1000 52, 1220 106, 1440 74"
+      fill="none"
+      stroke="#38BDF8"
+      stroke-opacity={crest * 0.5}
+      stroke-width="1"
+    />
+  </svg>
+</div>

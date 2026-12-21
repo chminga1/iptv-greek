@@ -18,10 +18,10 @@ const { eyebrow, title, subtitle, align = 'center', light = false, as: Tag = 'h2
       <p
         class:list={[
           'eyebrow',
-          light && '!border-white/15 !bg-white/5 !text-mint',
+          light && '!border-white/15 !bg-white/5 !text-sky-pale',
         ]}
       >
-        <span class="size-1.5 rounded-full bg-gold" />
+        <span class="size-1.5 rounded-full bg-sky" />
         {eyebrow}
       </p>
     )
@@ -36,7 +36,7 @@ const { eyebrow, title, subtitle, align = 'center', light = false, as: Tag = 'h2
   </Tag>
   {
     subtitle && (
-      <p class:list={['mt-5 text-lg leading-relaxed', light ? 'text-white/70' : 'text-ink/70']}>{subtitle}</p>
+      <p class:list={['mt-5 text-lg leading-relaxed', light ? 'text-white/70' : 'text-slate/70']}>{subtitle}</p>
     )
   }
   <slot />

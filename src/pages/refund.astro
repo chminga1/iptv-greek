@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { siteConfig, whatsappLink } from '../data/siteConfig';
+import { business } from '../data/business';
+import type { IconName } from '../data/icons';
+
+const { guarantee } = business;
+const { brand } = siteConfig;
+
+/** The refund request itself opens WhatsApp with the details we need. */
+const refundMessage =
+  "Hi! My playlist still isn't working after the troubleshooting we tried, and I'd like to ask about a refund.";
+
+const steps: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'message',
+    title: 'Tell us it stopped working',
+    text: 'Message us on WhatsApp as soon as the problem starts. The clock on the 7 days begins the day you report it.',
+  },
+  {
+    icon: 'wrench',
+    title: 'We try to fix it',
+    text: 'Most problems are a player setting, an expired link or a device that needs reinstalling, and they are solved in the chat.',
+  },
+  {
+    icon: 'clock',
+    title: 'Seven days pass',
+    text: `If the playlist is still not working after ${guarantee?.days ?? 7} days and we have not been able to fix it, the guarantee applies.`,
+  },
+  {
+    icon: 'shield',
+    title: 'We refund you',
+    text: 'Ask for the refund in the same WhatsApp chat. We arrange it with you there.',
+  },
+];
+
+const needed = [
+  'The device and the player app you are using',
+  'What you see on screen, including any error message',
+  'The day the problem started',
+  'Whether other devices on your subscription have the same problem',
+];
+---
+
+<BaseLayout
+  title="Refund Policy"
+  description="If your playlist stops working and our team cannot fix it within 7 days, we refund your subscription. Here is how to ask, on WhatsApp."
+>
+  <PageHero
+    eyebrow="Refund policy"
+    title={guarantee?.title ?? 'Refund policy'}
+    subtitle="If the service does not work and we cannot fix it, you should not be paying for it. Here is exactly how that works."
+  >
+    <a href={whatsappLink(refundMessage)} target="_blank" rel="noopener noreferrer" class="btn btn-sky btn-lg neon font-bold text-navy">
+      <Icon name="whatsapp" class="size-5" /> Ask about a refund
+    </a>
+  </PageHero>
+
+  <!-- The promise -->
+  <section class="container-page pt-16">
+    <div class="mx-auto max-w-3xl">
+      <div class="card flex flex-col items-start gap-6 p-7 sm:flex-row sm:items-center sm:p-9">
+        <span class="inline-flex size-16 shrink-0 items-center justify-center rounded-2xl bg-azure-soft text-azure-ink">
+          <Icon name="shield" class="size-8" />
+        </span>
+        <div>
+          <h2 class="text-2xl font-bold">{guarantee?.title}</h2>
+          <p class="mt-2 text-lg leading-relaxed text-slate/75">{guarantee?.text}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl">How a refund works</h2>
+        <p class="mt-5 text-lg leading-relaxed text-slate/70">
+          Four steps, all of them in the same WhatsApp chat you ordered in. There is no form and no ticket number.
+        </p>
+      </div>
+
+      <ol class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <li class="card flex flex-col p-7">
+              <div class="flex items-center justify-between">
+                <span class="icon-tile">
+                  <Icon name={s.icon} class="size-6" />
+                </span>
+                <span class="font-display text-3xl font-extrabold text-slate/15">{i + 1}</span>
+              </div>
+              <h3 class="mt-6 text-lg font-bold">{s.title}</h3>
+              <p class="mt-2 flex-1 leading-relaxed text-slate/70">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- What to send -->
+  <section class="section pt-0">
+    <div class="container-page">
+      <div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <h2 class="text-3xl font-bold">What to send us</h2>
+          <p class="mt-5 leading-relaxed text-slate/70">
+            The faster we can see what is happening, the better the chance we fix it instead of refunding it — which is
+            the outcome everybody prefers. Four things are usually enough.
+          </p>
+        </div>
+        <div class="lg:col-span-7">
+          <ul class="card divide-y divide-slate-200/80 p-2">
+            {
+              needed.map((item) => (
+                <li class="flex items-start gap-3 px-5 py-4">
+                  <Icon name="check-circle" class="mt-0.5 size-5 shrink-0 text-azure-deep" />
+                  <span class="leading-relaxed text-slate/80">{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 text-sm leading-relaxed text-slate/60">
+            {brand.name} provides streaming access and technical support. A problem with your own internet connection or
+            device is not something we can refund, but tell us anyway — we will help you work out which it is.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Still not working?"
+    subtitle="Open the chat and tell us what is happening. We will either fix it or refund you."
+  />
+</BaseLayout>

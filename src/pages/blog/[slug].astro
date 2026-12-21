@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { post, all } = Astro.props;
-const { title, description, cluster, pubDate, updatedDate, author } = post.data;
+const { title, description, cluster, pubDate, updatedDate, author, cover, coverAlt } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingTime(post.body);
@@ -30,24 +30,24 @@ const pillar = pillarOf(cluster);
 <BaseLayout title={title} description={description} type="article" publishedTime={pubDate.toISOString()}>
   <article>
     <!-- Header -->
-    <header class="relative overflow-hidden border-b border-forest/10">
+    <header class="relative overflow-hidden border-b border-navy/10">
       <div class="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
       <div class="container-page relative pt-12 pb-14 md:pt-16 md:pb-16">
-        <nav aria-label="Breadcrumb" class="text-sm text-ink/60">
+        <nav aria-label="Breadcrumb" class="text-sm text-slate/60">
           <ol class="flex flex-wrap items-center gap-2">
-            <li><a href="/" class="hover:text-forest">Home</a></li>
+            <li><a href="/" class="hover:text-navy">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="/blog" class="hover:text-forest">Blog</a></li>
+            <li><a href="/blog" class="hover:text-navy">Blog</a></li>
           </ol>
         </nav>
         <h1 class="mt-8 max-w-4xl text-4xl leading-[1.08] font-extrabold sm:text-5xl">{title}</h1>
-        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-ink/70 sm:text-xl">{description}</p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-ink/65">
+        <p class="mt-5 max-w-3xl text-lg leading-relaxed text-slate/70 sm:text-xl">{description}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate/65">
           <span class="flex items-center gap-2.5">
-            <span class="inline-flex size-9 items-center justify-center rounded-full bg-forest font-display font-bold text-mint">
+            <span class="inline-flex size-9 items-center justify-center rounded-full bg-navy font-display font-bold text-sky-pale">
               {siteConfig.brand.logoMark}
             </span>
-            <span class="font-semibold text-forest">{author}</span>
+            <span class="font-semibold text-navy">{author}</span>
           </span>
           <span class="flex items-center gap-1.5">
             <Icon name="calendar" class="size-4" />
@@ -65,17 +65,33 @@ const pillar = pillarOf(cluster);
       </div>
     </header>
 
+    <!-- Cover -->
+    {
+      cover && (
+        <div class="container-page pt-10 md:pt-12">
+          <img
+            src={cover}
+            alt={coverAlt ?? ''}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="aspect-[16/9] w-full rounded-[1.5rem] object-cover shadow-card"
+          />
+        </div>
+      )
+    }
+
     <!-- Body -->
     <div class="container-page grid gap-12 py-14 md:py-20 lg:grid-cols-12">
       <div class="min-w-0 lg:col-span-8">
         {
           toc.length > 0 && (
             <details class="card mb-10 p-5 lg:hidden">
-              <summary class="cursor-pointer font-display font-bold text-forest">On this page</summary>
+              <summary class="cursor-pointer font-display font-bold text-navy">On this page</summary>
               <ol class="mt-4 space-y-2 text-sm">
                 {toc.map((h) => (
                   <li>
-                    <a href={`#${h.slug}`} class="text-ink/70 hover:text-forest">
+                    <a href={`#${h.slug}`} class="text-slate/70 hover:text-navy">
                       {h.text}
                     </a>
                   </li>
@@ -90,13 +106,13 @@ const pillar = pillarOf(cluster);
         </div>
 
         <!-- Link to the main page this article supports -->
-        <p class="mt-10 text-lg text-ink/80">
+        <p class="mt-10 text-lg text-slate/80">
           {pillar.articleLink.text}{' '}
-          <a href={pillar.path} class="font-semibold text-forest underline decoration-gold decoration-2 underline-offset-4 hover:text-forest-soft">{pillar.articleLink.label}</a>
+          <a href={pillar.path} class="font-semibold text-navy underline decoration-sky decoration-2 underline-offset-4 hover:text-navy-soft">{pillar.articleLink.label}</a>
         </p>
 
         <!-- Bottom CTA -->
-        <aside class="relative mt-14 overflow-hidden rounded-3xl bg-forest p-8 text-white sm:p-10">
+        <aside class="relative mt-14 overflow-hidden rounded-3xl bg-navy p-8 text-white sm:p-10">
           <div class="bg-dots-light absolute inset-0"></div>
           <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
@@ -106,7 +122,7 @@ const pillar = pillarOf(cluster);
               </p>
             </div>
             <div class="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">
-              <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold neon">Request Free Trial</a>
+              <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-sky neon">Request Free Trial</a>
               <a href="/pricing" class="btn btn-light">View Plans</a>
             </div>
           </div>
@@ -119,14 +135,14 @@ const pillar = pillarOf(cluster);
           {
             toc.length > 0 && (
               <nav class="card p-6" aria-label="Table of contents">
-                <p class="text-xs font-bold tracking-wider text-ink/50 uppercase">On this page</p>
-                <ol class="mt-4 space-y-1 border-l border-forest/10 text-sm" data-toc>
+                <p class="text-xs font-bold tracking-wider text-slate/50 uppercase">On this page</p>
+                <ol class="mt-4 space-y-1 border-l border-navy/10 text-sm" data-toc>
                   {toc.map((h) => (
                     <li>
                       <a
                         href={`#${h.slug}`}
                         data-toc-link={h.slug}
-                        class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-ink/65 transition-colors hover:text-forest data-[active]:border-gold data-[active]:font-semibold data-[active]:text-forest"
+                        class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-slate/65 transition-colors hover:text-navy data-[active]:border-sky data-[active]:font-semibold data-[active]:text-navy"
                       >
                         {h.text}
                       </a>
@@ -137,10 +153,10 @@ const pillar = pillarOf(cluster);
             )
           }
 
-          <div class="relative overflow-hidden rounded-3xl bg-forest p-7 text-white">
-            <div class="absolute -top-10 -right-10 size-40 rounded-full bg-mint/20 blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-3xl bg-navy p-7 text-white">
+            <div class="absolute -top-10 -right-10 size-40 rounded-full bg-sky-pale/20 blur-2xl"></div>
             <div class="relative">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-bold text-forest-deep">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-sky px-3 py-1 text-xs font-bold text-navy-deep">
                 <Icon name="sparkles" class="size-3.5" /> Free trial
               </span>
               <p class="mt-5 font-display text-xl font-bold">See the quality on your own TV</p>
@@ -148,7 +164,7 @@ const pillar = pillarOf(cluster);
                 {
                   [business.trialLength && `${business.trialLength} access`, 'Test on your own devices', 'Request it on WhatsApp'].filter(Boolean).map((t) => (
                     <li class="flex items-center gap-2">
-                      <Icon name="check" class="size-4 text-mint" stroke={2.5} /> {t}
+                      <Icon name="check" class="size-4 text-sky-pale" stroke={2.5} /> {t}
                     </li>
                   ))
                 }
@@ -157,7 +173,7 @@ const pillar = pillarOf(cluster);
                 href={whatsappLink(siteConfig.contact.trialMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-gold neon mt-6 w-full"
+                class="btn btn-sky neon mt-6 w-full"
               >
                 <Icon name="whatsapp" class="size-4" /> Request on WhatsApp
               </a>
@@ -170,7 +186,7 @@ const pillar = pillarOf(cluster);
 
   {
     related.length > 0 && (
-      <section class="border-t border-forest/10 bg-white py-16 md:py-20">
+      <section class="border-t border-navy/10 bg-white py-16 md:py-20">
         <div class="container-page">
           <div class="flex items-end justify-between gap-6">
             <h2 class="text-3xl font-bold">Keep reading</h2>

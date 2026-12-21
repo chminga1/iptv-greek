@@ -56,7 +56,11 @@ export const business: Business = {
   paymentMethods: [], // e.g. ['Visa', 'PayPal']
   renewalPolicy: null, // full sentence, added to the renewal FAQ
   planChangePolicy: null, // full sentence, added to the upgrade FAQ
-  guarantee: null, // e.g. { days: 7, title: '7-Day Money-Back Guarantee', text: '...' }
+  guarantee: {
+    days: 7,
+    title: '7-Day Refund Guarantee',
+    text: 'If your playlist stops working and our team cannot fix it within 7 days, message us on WhatsApp and we refund your subscription.',
+  },
   supportHours: null, // e.g. '9:00 - 22:00, every day'
   responseTime: null, // e.g. 'under 1 hour'
   infrastructure: null, // server facts for the Features page: { items: [...], stats: [...] }

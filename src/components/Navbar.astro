@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../data/siteConfig';
+import { siteConfig, isNavGroup, type NavItem } from '../data/siteConfig';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 
@@ -10,35 +10,80 @@ function isActive(href: string): boolean {
   if (href === '/') return path === '/';
   return path === href || path.startsWith(`${href}/`);
 }
+
+/** A group is "current" when the page sits inside it. */
+function groupIsActive(item: NavItem): boolean {
+  return isNavGroup(item) ? item.children.some((c) => isActive(c.href)) : isActive(item.href);
+}
 ---
 
 <header id="site-header" class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300">
-  <div class="absolute inset-0 -z-10 bg-canvas/75 backdrop-blur-xl backdrop-saturate-150"></div>
+  <div class="absolute inset-0 -z-10 bg-ice/75 backdrop-blur-xl backdrop-saturate-150"></div>
   <nav class="container-page flex h-[72px] items-center justify-between gap-6" aria-label="Main">
     <Logo />
 
     <ul class="hidden items-center gap-1 lg:flex">
       {
-        nav.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              aria-current={isActive(link.href) ? 'page' : undefined}
-              class:list={[
-                'relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
-                isActive(link.href) ? 'bg-white text-forest shadow-card' : 'text-ink/70 hover:text-forest',
-              ]}
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
+        nav.map((item, i) =>
+          isNavGroup(item) ? (
+            <li class="relative" data-nav-group>
+              <button
+                type="button"
+                data-nav-trigger
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls={`nav-group-${i}`}
+                class:list={[
+                  'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+                  groupIsActive(item) ? 'bg-white text-navy shadow-card' : 'text-slate/70 hover:text-navy',
+                ]}
+              >
+                {item.label}
+                <Icon name="chevron-down" class="size-4 transition-transform duration-200" data-nav-chevron />
+              </button>
+              <ul
+                id={`nav-group-${i}`}
+                data-nav-panel
+                hidden
+                class="absolute right-0 top-full z-50 mt-2 w-48 rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-lift backdrop-blur-xl"
+              >
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      aria-current={isActive(child.href) ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
+                        isActive(child.href) ? 'bg-sky-soft text-navy' : 'text-slate/75 hover:bg-sky-soft/60 hover:text-navy',
+                      ]}
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+                  isActive(item.href) ? 'bg-white text-navy shadow-card' : 'text-slate/70 hover:text-navy',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          )
+        )
       }
     </ul>
 
     <div class="hidden items-center gap-2.5 lg:flex">
       <a href={navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost neon">{navCtas.trial.label}</a>
-      <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+      <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-sky">
         {navCtas.primary.label}
         <Icon name="arrow-right" class="size-4" />
       </a>
@@ -47,7 +92,7 @@ function isActive(href: string): boolean {
     <button
       type="button"
       id="menu-toggle"
-      class="inline-flex size-11 items-center justify-center rounded-full border border-forest/15 bg-white text-forest lg:hidden"
+      class="inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy lg:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       aria-label="Open menu"
@@ -58,17 +103,17 @@ function isActive(href: string): boolean {
 
   <!-- Mobile drawer -->
   <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-    <div data-menu-close class="absolute inset-0 bg-forest-deep/40 opacity-0 backdrop-blur-sm transition-opacity duration-300" data-menu-backdrop></div>
+    <div data-menu-close class="absolute inset-0 bg-navy-deep/40 opacity-0 backdrop-blur-sm transition-opacity duration-300" data-menu-backdrop></div>
     <div
       data-menu-panel
-      class="absolute inset-y-0 right-0 flex w-full max-w-sm translate-x-full flex-col bg-canvas shadow-lift transition-transform duration-300"
+      class="absolute inset-y-0 right-0 flex w-full max-w-sm translate-x-full flex-col bg-ice shadow-lift transition-transform duration-300"
     >
-      <div class="flex h-[72px] items-center justify-between border-b border-forest/10 px-5">
+      <div class="flex h-[72px] items-center justify-between border-b border-navy/10 px-5">
         <Logo />
         <button
           type="button"
           data-menu-close
-          class="inline-flex size-11 items-center justify-center rounded-full border border-forest/15 bg-white text-forest"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy"
           aria-label="Close menu"
         >
           <Icon name="x" class="size-5" />
@@ -76,26 +121,49 @@ function isActive(href: string): boolean {
       </div>
       <ul class="flex-1 space-y-1 overflow-y-auto p-5">
         {
-          nav.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                aria-current={isActive(link.href) ? 'page' : undefined}
-                class:list={[
-                  'flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-semibold',
-                  isActive(link.href) ? 'bg-white text-forest shadow-card' : 'text-forest/80 hover:bg-white/70',
-                ]}
-              >
-                {link.label}
-                <Icon name="arrow-right" class="size-4 opacity-40" />
-              </a>
-            </li>
-          ))
+          nav.map((item) =>
+            isNavGroup(item) ? (
+              <li class="pt-3">
+                <p class="px-4 pb-1 text-xs font-semibold tracking-[0.14em] text-slate/55 uppercase">{item.label}</p>
+                <ul class="space-y-1">
+                  {item.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        aria-current={isActive(child.href) ? 'page' : undefined}
+                        class:list={[
+                          'flex items-center justify-between rounded-2xl px-4 py-3 font-display text-base font-semibold',
+                          isActive(child.href) ? 'bg-white text-navy shadow-card' : 'text-navy/75 hover:bg-white/70',
+                        ]}
+                      >
+                        {child.label}
+                        <Icon name="arrow-right" class="size-4 opacity-40" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={[
+                    'flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-semibold',
+                    isActive(item.href) ? 'bg-white text-navy shadow-card' : 'text-navy/80 hover:bg-white/70',
+                  ]}
+                >
+                  {item.label}
+                  <Icon name="arrow-right" class="size-4 opacity-40" />
+                </a>
+              </li>
+            )
+          )
         }
       </ul>
-      <div class="grid gap-3 border-t border-forest/10 p-5">
+      <div class="grid gap-3 border-t border-navy/10 p-5">
         <a href={navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg neon">{navCtas.trial.label}</a>
-        <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">{navCtas.primary.label}</a>
+        <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-sky btn-lg">{navCtas.primary.label}</a>
       </div>
     </div>
   </div>
@@ -109,7 +177,7 @@ function isActive(href: string): boolean {
   const backdrop = menu?.querySelector<HTMLElement>('[data-menu-backdrop]');
 
   // Add a hairline border once the page scrolls.
-  const onScroll = () => header?.classList.toggle('border-forest/10', window.scrollY > 8);
+  const onScroll = () => header?.classList.toggle('border-navy/10', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -137,6 +205,49 @@ function isActive(href: string): boolean {
   const desktop = window.matchMedia('(min-width: 1024px)');
   desktop.addEventListener('change', (e) => {
     if (e.matches && toggle?.getAttribute('aria-expanded') === 'true') setOpen(false, false);
+  });
+
+  /* ---- Desktop "More" menus ---------------------------------------- */
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-group]'));
+
+  function setGroupOpen(group: HTMLElement, open: boolean) {
+    const trigger = group.querySelector<HTMLButtonElement>('[data-nav-trigger]');
+    const panel = group.querySelector<HTMLElement>('[data-nav-panel]');
+    const chevron = group.querySelector<HTMLElement>('[data-nav-chevron]');
+    if (!trigger || !panel) return;
+    trigger.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    chevron?.classList.toggle('rotate-180', open);
+  }
+
+  const closeGroups = (except?: HTMLElement) =>
+    groups.forEach((g) => g !== except && setGroupOpen(g, false));
+
+  groups.forEach((group) => {
+    const trigger = group.querySelector<HTMLButtonElement>('[data-nav-trigger]');
+    trigger?.addEventListener('click', () => {
+      const open = trigger.getAttribute('aria-expanded') === 'true';
+      closeGroups(group);
+      setGroupOpen(group, !open);
+    });
+    // Leaving the group entirely closes it, so the menu never hangs open.
+    group.addEventListener('focusout', (e) => {
+      if (!group.contains(e.relatedTarget as Node)) setGroupOpen(group, false);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element)?.closest('[data-nav-group]')) closeGroups();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    groups.forEach((group) => {
+      if (group.querySelector('[data-nav-trigger]')?.getAttribute('aria-expanded') === 'true') {
+        setGroupOpen(group, false);
+        group.querySelector<HTMLButtonElement>('[data-nav-trigger]')?.focus();
+      }
+    });
   });
 
   toggle?.addEventListener('click', () => setOpen(true));

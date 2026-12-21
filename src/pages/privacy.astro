@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { siteConfig, whatsappLink } from '../data/siteConfig';
+
+const { brand, contact, forms } = siteConfig;
+/** The contact form only exists while an endpoint is configured. */
+const formEnabled = Boolean(forms.contactEndpoint);
+const updated = '21 December 2026';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description={`What ${brand.name} does and does not collect. This website sets no cookies and runs no analytics; what we hold is the WhatsApp conversation you start with us.`}
+>
+  <PageHero
+    eyebrow="Legal"
+    title="Privacy Policy"
+    subtitle="Short, because we collect very little. This website does not track you."
+  />
+
+  <section class="section">
+    <div class="container-page">
+      <article class="prose-editorial mx-auto max-w-3xl">
+        <p class="lead"><strong>Last updated:</strong> {updated}</p>
+
+        <h2>The short version</h2>
+        <p>
+          This website sets no cookies, runs no analytics and loads nothing from third-party servers. We do not build a
+          profile of you. The only personal information we hold is what you send us yourself when you message us about a
+          subscription.
+        </p>
+
+        <h2>What this website collects</h2>
+        <p><strong>Nothing.</strong> Concretely, on these pages there is:</p>
+        <ul>
+          <li>no cookie of any kind, including analytics and advertising cookies;</li>
+          <li>no analytics, tag manager, pixel or session-recording script;</li>
+          <li>no embedded fonts, maps or videos loaded from another company — the fonts are served from this site;</li>
+          <li>no login, and no account to create.</li>
+        </ul>
+        <p>
+          Your browser's own preferences, such as reduced motion, are read on your device to render the page. They are
+          never sent anywhere.
+        </p>
+        <p>
+          Our hosting provider may keep standard server logs, such as IP addresses and requested pages, for security and
+          to keep the site running. We do not use those logs to identify or track individual visitors.
+        </p>
+
+        <h2>When you message us on WhatsApp</h2>
+        <p>
+          Ordering and support happen in a WhatsApp conversation. In that conversation we receive the things WhatsApp
+          shows any recipient: <strong>your phone number, the display name you have set, and the messages you send us</strong>.
+        </p>
+        <p>
+          WhatsApp itself is operated by Meta, not by us. How messages are carried and stored on your device and on
+          Meta's systems is governed by WhatsApp's own terms and privacy policy, which you accepted with them.
+        </p>
+
+        <h2>What we keep, and why</h2>
+        <ul>
+          <li><strong>Your order details</strong> — which plan, when it starts and when it ends — so we can activate it, support it and tell you when it is due to renew.</li>
+          <li><strong>The support conversation</strong> — so that when you come back with a problem, we already know your device, your app and what we tried last time.</li>
+        </ul>
+        <p>
+          We keep these for as long as you are a subscriber, and for a reasonable period afterwards in case you return.
+          We do not sell this information, and we do not use it to advertise to you.
+        </p>
+
+        {
+          formEnabled && (
+            <>
+              <h2>The contact form</h2>
+              <p>
+                If you use the form on the contact page, the details you type into it are sent to us so we can reply.
+                They are used for that reply and nothing else.
+              </p>
+            </>
+          )
+        }
+
+        <h2>Who else sees it</h2>
+        <p>
+          Nobody, beyond the people on our team who handle orders and support, and the service providers needed to run
+          the service — a payment method you choose, and WhatsApp as the channel the conversation travels on. We do not
+          share your details with advertisers or data brokers.
+        </p>
+
+        <h2>Your choices</h2>
+        <p>
+          You can ask us what we hold about you, ask us to correct it, or ask us to delete it. Message us in the same
+          chat and say so. Deleting your details ends our ability to support an active subscription, so we will confirm
+          that with you first.
+        </p>
+        {contact.email && <p>You can also reach us by email at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p>}
+
+        <h2>Changes to this policy</h2>
+        <p>
+          If what we collect ever changes — for example if we add analytics or a contact form — this page will be
+          updated before that change goes live, and the date at the top will show it.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Questions about privacy:
+          <a href={whatsappLink('Hi! I have a question about your Privacy Policy.')} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>,
+          or use the <a href="/contact">contact page</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -3,27 +3,29 @@ import { siteConfig, whatsappLink } from '../data/siteConfig';
 import { business } from '../data/business';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import SectionSeam from './SectionSeam.astro';
 
 const { brand, contact, footer } = siteConfig;
 const { paymentMethods, supportHours, responseTime } = business;
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative overflow-hidden bg-forest text-white/80">
-  <div class="bg-dots-light pointer-events-none absolute inset-0"></div>
-  <div class="container-page relative py-16 md:py-20">
+<footer class="relative isolate overflow-hidden bg-navy text-white/80">
+  <div class="bg-dots-light pointer-events-none absolute inset-0 z-0 select-none" aria-hidden="true"></div>
+  <SectionSeam id="seam-footer" position="top" opacity={0.18} />
+  <div class="container-page relative z-10 py-16 md:py-20">
     <div class="grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <Logo light />
         <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">{brand.description}</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-light">
-            <Icon name="whatsapp" class="size-4 text-mint" /> WhatsApp
+            <Icon name="whatsapp" class="size-4 text-sky-pale" /> WhatsApp
           </a>
           {
             contact.telegramHandle && (
               <a href={`https://t.me/${contact.telegramHandle}`} target="_blank" rel="noopener noreferrer" class="btn btn-light">
-                <Icon name="telegram" class="size-4 text-mint" /> Telegram
+                <Icon name="telegram" class="size-4 text-sky-pale" /> Telegram
               </a>
             )
           }
@@ -34,7 +36,7 @@ const year = new Date().getFullYear();
         {
           footer.columns.map((col) => (
             <div>
-              <h3 class="font-display text-sm font-semibold tracking-wide text-mint uppercase">{col.title}</h3>
+              <h3 class="font-display text-sm font-semibold tracking-wide text-sky-pale uppercase">{col.title}</h3>
               <ul class="mt-4 space-y-3 text-sm">
                 {col.links.filter((link) => link.href).map((link) => (
                   <li>
@@ -55,24 +57,24 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="lg:col-span-3">
-        <h3 class="font-display text-sm font-semibold tracking-wide text-mint uppercase">Support</h3>
+        <h3 class="font-display text-sm font-semibold tracking-wide text-sky-pale uppercase">Support</h3>
         <ul class="mt-4 space-y-3 text-sm">
           {
             contact.email && (
               <li class="flex items-center gap-2.5">
-                <Icon name="mail" class="size-4 text-mint" />
+                <Icon name="mail" class="size-4 text-sky-pale" />
                 <a href={`mailto:${contact.email}`} class="hover:text-white">{contact.email}</a>
               </li>
             )
           }
           <li class="flex items-center gap-2.5">
-            <Icon name="whatsapp" class="size-4 text-mint" />
+            <Icon name="whatsapp" class="size-4 text-sky-pale" />
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="hover:text-white">{contact.whatsappDisplay}</a>
           </li>
           {
             supportHours && (
               <li class="flex items-center gap-2.5">
-                <Icon name="clock" class="size-4 text-mint" />
+                <Icon name="clock" class="size-4 text-sky-pale" />
                 <span>{supportHours}</span>
               </li>
             )

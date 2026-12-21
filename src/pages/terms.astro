@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { siteConfig, planLengths, whatsappLink } from '../data/siteConfig';
+import { business } from '../data/business';
+
+const { brand, devicePolicy } = siteConfig;
+const { guarantee } = business;
+const updated = '21 December 2026';
+---
+
+<BaseLayout
+  title="Terms of Service"
+  description={`The terms that apply to a ${brand.name} subscription: what the service is, how ordering and support work, what we ask of you, and how refunds are handled.`}
+>
+  <PageHero
+    eyebrow="Legal"
+    title="Terms of Service"
+    subtitle={`The agreement between you and ${brand.name}. Plain language, because terms nobody reads protect nobody.`}
+  />
+
+  <section class="section">
+    <div class="container-page">
+      <article class="prose-editorial mx-auto max-w-3xl">
+        <p class="lead"><strong>Last updated:</strong> {updated}</p>
+
+        <h2>1. Who these terms are between</h2>
+        <p>
+          These terms apply between you and {brand.name} ("we", "us") whenever you order or use our service. By placing
+          an order you accept them. If you do not accept them, do not place an order.
+        </p>
+
+        <h2>2. What the service is</h2>
+        <p>
+          We provide <strong>streaming access and technical support</strong>. A subscription gives you playlist
+          credentials that let a compatible player application stream live television and on-demand content.
+        </p>
+        <p>We are not a broadcaster, and we do not sell hardware. Specifically:</p>
+        <ul>
+          <li>You supply the device and the internet connection.</li>
+          <li>You choose and install the player application; we recommend one and help you set it up.</li>
+          <li>We do not control the content, schedules or availability of any individual channel.</li>
+        </ul>
+
+        <h2>3. Ordering and payment</h2>
+        <p>
+          Orders are placed in a WhatsApp conversation with our team. Subscriptions run for {planLengths}. The price of
+          each plan is the price shown on the pricing page at the time you order, charged in full for the whole period.
+        </p>
+        <p>
+          Your subscription begins when we deliver your credentials, not when you message us. If anything about your
+          order is unclear, ask before paying — the chat is the right place for it.
+        </p>
+
+        <h2>4. Your subscription and your devices</h2>
+        <p>{devicePolicy.detail}</p>
+        <p>
+          Your credentials are personal to you. Do not publish, resell, share or redistribute them. Accounts showing use
+          from many places at once, or use consistent with resale, may be suspended without a refund.
+        </p>
+
+        <h2>5. Refunds</h2>
+        {
+          guarantee && (
+            <p>
+              <strong>{guarantee.title}.</strong> {guarantee.text} The full conditions, and what we need from you, are
+              on the <a href="/refund">refund policy page</a>.
+            </p>
+          )
+        }
+        <p>
+          A refund covers a service we cannot make work. It does not cover a working service you have changed your mind
+          about, or a problem caused by your own connection or device — though if you are unsure which it is, tell us
+          and we will help you find out.
+        </p>
+
+        <h2>6. Acceptable use</h2>
+        <p>You agree not to:</p>
+        <ul>
+          <li>share, resell or sub-licence your credentials;</li>
+          <li>use the service for public performance, in a commercial venue, or for any rebroadcast;</li>
+          <li>attempt to access, probe or disrupt our systems;</li>
+          <li>use the service for anything unlawful where you live.</li>
+        </ul>
+
+        <h2>7. Availability and changes to content</h2>
+        <p>
+          We work to keep the service running continuously, but no streaming service is available every second. Channel
+          line-ups, on-demand titles and catch-up windows change over time, and content can be added or removed without
+          notice. A subscription is for access to the service as a whole, not for any one channel, competition or event.
+        </p>
+        <p>
+          Where a problem is ours, report it and we will fix it — or refund you under section 5. That is the remedy this
+          agreement offers.
+        </p>
+
+        <h2>8. Your responsibilities</h2>
+        <ul>
+          <li>Keeping an internet connection fast and stable enough for the quality you want.</li>
+          <li>Keeping your own device and player application working and up to date.</li>
+          <li>Keeping your credentials private.</li>
+          <li>Complying with the laws and regulations of your own country.</li>
+        </ul>
+
+        <h2>9. Suspension</h2>
+        <p>
+          We may suspend or end a subscription that breaches section 4 or section 6. Where the breach is clear and
+          deliberate, no refund is due.
+        </p>
+
+        <h2>10. Changes to these terms</h2>
+        <p>
+          We may update these terms. The date at the top always shows the current version, and changes apply from the
+          day they are published. The terms that applied when you ordered continue to govern that subscription period.
+        </p>
+
+        <h2>11. Contact</h2>
+        <p>
+          Questions about these terms go to the same place as everything else:
+          <a href={whatsappLink('Hi! I have a question about your Terms of Service.')} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>,
+          or use the <a href="/contact">contact page</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,138 +1,255 @@
 /* ------------------------------------------------------------------
-   Home page background decorations (imported by pages/index.astro only).
+   Home page only (imported by pages/index.astro).
 
-   Everything is painted with gradients on the section itself plus its
-   ::before / ::after, so no extra markup is needed. Pseudo-elements sit at
-   z-index -1 inside an isolated section: above the section background,
-   always behind the content.
+   Section bands and seams are site-wide and live in global.css. What is
+   left here is the hero: its atmosphere, and the curved 4K TV and phone.
+   The old corner-shape "decor" system was retired — its sweeps and waves
+   were the pasted-sticker look the bands replace.
    ------------------------------------------------------------------ */
-.decor {
-  --decor-gold: 201 168 95;       /* #C9A85F */
-  --decor-champagne: 227 211 167; /* #E3D3A7 */
-  --decor-green: 31 59 45;        /* #1F3B2D */
-  --decor-off-white: #f7f8f3;
-  --decor-soft-green: #e4eee3;
 
-  /* Deep green sweep, drawn for the top-right corner. */
-  --decor-sweep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 620' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='150' y1='0' x2='620' y2='520' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%231F3B2D'/%3E%3Cstop offset='1' stop-color='%23123B29'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='330' y1='0' x2='620' y2='400' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%232F5743'/%3E%3Cstop offset='1' stop-color='%23123B29'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x1='130' y1='0' x2='620' y2='540' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23E3D3A7'/%3E%3Cstop offset='.5' stop-color='%23C9A85F'/%3E%3Cstop offset='1' stop-color='%23E3D3A7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 0C110 165 285 180 365 300 435 405 495 570 620 612V0Z' fill='%23E4EEE3'/%3E%3Cpath d='M150 0C190 120 330 130 400 230 470 330 500 470 620 520V0Z' fill='url(%23a)'/%3E%3Cpath d='M330 0C360 90 470 110 520 200 560 280 570 370 620 400V0Z' fill='url(%23b)'/%3E%3Cpath d='M134 0C176 132 318 144 388 242 458 344 490 486 620 538' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M330 0C360 90 470 110 520 200 560 280 570 370 620 400' stroke='%23C9A85F' stroke-opacity='.55'/%3E%3Cpath d='M92 0C142 150 300 160 375 270 446 375 490 530 620 578' stroke='%23C9A85F' stroke-opacity='.35'/%3E%3Cg fill='%23C9A85F'%3E%3Ccircle cx='388' cy='242' r='5'/%3E%3Ccircle cx='205' cy='106' r='2.5'/%3E%3Ccircle cx='520' cy='200' r='3'/%3E%3C/g%3E%3C/svg%3E");
-
-  /* Deep green wave, drawn for the bottom-left corner. */
-  --decor-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 300' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='40' x2='620' y2='300' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23123B29'/%3E%3Cstop offset='1' stop-color='%231F3B2D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0C85 45 95 130 125 175 175 235 330 200 450 250 520 278 570 292 620 300H0Z' fill='%23E4EEE3'/%3E%3Cpath d='M0 50C56 76 64 150 88 200 126 266 290 232 400 264 470 284 520 296 560 300H0Z' fill='url(%23a)'/%3E%3Cpath d='M0 34C64 64 72 142 98 190 138 250 296 218 408 252 480 274 540 292 592 300' stroke='%23C9A85F' stroke-width='2'/%3E%3Cpath d='M0 130C30 150 34 205 60 240 100 284 220 268 320 300' stroke='%23C9A85F' stroke-opacity='.5'/%3E%3Cg fill='%23C9A85F'%3E%3Ccircle cx='98' cy='190' r='4'/%3E%3Ccircle cx='408' cy='252' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-
-  /* Pale organic shape with a fine gold edge, drawn for the top-right corner. */
-  --decor-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 420' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='520' y1='0' x2='180' y2='300' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23D5E5D5'/%3E%3Cstop offset='1' stop-color='%23E4EEE3' stop-opacity='.5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M90 0C120 100 250 90 320 170 390 255 400 350 520 385V0Z' fill='url(%23a)'/%3E%3Cpath d='M72 0C104 114 240 104 308 182 378 268 390 366 520 403' stroke='%23C9A85F' stroke-opacity='.65' stroke-width='1.5'/%3E%3Cpath d='M250 0C276 66 366 70 410 130 448 186 456 240 520 262' stroke='%23C9A85F' stroke-opacity='.4'/%3E%3Cg fill='%23C9A85F' fill-opacity='.8'%3E%3Ccircle cx='308' cy='182' r='4'/%3E%3Ccircle cx='410' cy='130' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-
+/* ==================================================================
+   HOME HERO — azure edition
+   Light-first atmosphere (ice white -> sky -> azure) plus the curved 4K
+   TV and the overlapping phone. The hardware is lit and grounded with
+   gradients and soft falloff instead of hard borders and offset
+   drop-shadows, so it sits *in* the backdrop rather than on top of it.
+   ================================================================== */
+.hero-azure {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-color: rgb(var(--decor-gold) / 0.2);
+  background-color: #f8fafc;
+  background-image:
+    /* ambient bloom behind the hardware */
+    radial-gradient(58rem 36rem at 76% 34%, rgb(56 189 248 / 0.30), transparent 68%),
+    radial-gradient(42rem 30rem at 94% 72%, rgb(59 130 246 / 0.20), transparent 70%),
+    /* cool light pooling under the call to action */
+    radial-gradient(32rem 20rem at 14% 76%, rgb(219 234 254 / 0.85), transparent 72%),
+    linear-gradient(to bottom, #eaf4ff 0%, #fdfefe 52%, #f8fafc 100%);
 }
 
-.decor::before,
-.decor::after {
+/* ------------------------------------------------------------------
+   The catalogue wall behind the hero.
+
+   One configurable picture (data/content.ts -> bandImages.hero), held down
+   by an ice veil that is nearly solid under the copy on the left and thin
+   on the right, where the picture is allowed to show through behind the
+   hardware. --hero-wall-opacity is the single knob: raise it for more
+   picture, but check the headline still reads.
+   ------------------------------------------------------------------ */
+.hero-wall {
+  --hero-wall-opacity: 0.85;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-wall-photo {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: var(--hero-wall-opacity);
+  /* never reaches the foot of the hero, so the next band stays seamless */
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+
+.hero-wall-veil {
+  position: absolute;
+  inset: 0;
+  background-image:
+    /* Holds at ~0.9 across the copy column, then drops away fast: the
+       picture runs clear over the right half, behind the hardware. */
+    linear-gradient(
+      96deg,
+      rgb(248 250 252 / 0.96) 0%,
+      rgb(248 250 252 / 0.94) 32%,
+      rgb(248 250 252 / 0.86) 44%,
+      rgb(248 250 252 / 0.4) 56%,
+      rgb(248 250 252 / 0.14) 68%,
+      rgb(248 250 252 / 0.08) 88%,
+      rgb(248 250 252 / 0.2) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgb(248 250 252 / 0.4) 0%,
+      rgb(248 250 252 / 0) 22%,
+      rgb(248 250 252 / 0.55) 82%,
+      #f8fafc 100%
+    );
+}
+
+/* Stacked layout: the copy sits straight over the picture, so the veil
+   closes up and the picture steps back. */
+@media (max-width: 63.99rem) {
+  .hero-wall {
+    --hero-wall-opacity: 0.5;
+  }
+
+  .hero-wall-veil {
+    background-image: linear-gradient(
+      to bottom,
+      rgb(248 250 252 / 0.88) 0%,
+      rgb(248 250 252 / 0.8) 46%,
+      rgb(248 250 252 / 0.9) 80%,
+      #f8fafc 100%
+    );
+  }
+}
+
+/* Faint editorial grid, faded out before it reaches the copy. */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+  background-size: 76px 76px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 18% 8%, #000, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 65% at 18% 8%, #000, transparent 72%);
+}
+
+/* ---------- Stage ---------- */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Perspective only reaches direct children, so it lives on the wrapper that
+   holds the tilted TV and phone, not on the stage above it. */
+.hero-devices {
+  perspective: 1800px;
+}
+
+/* Screen light spilling into the backdrop: the glue between the hardware
+   and the gradient behind it. */
+.hero-bloom {
   position: absolute;
   z-index: -1;
+  inset: -14% -8% -6%;
   pointer-events: none;
-  background: no-repeat center / 100% 100%;
+  background:
+    radial-gradient(44% 40% at 52% 42%, rgb(248 250 252 / 0.5), transparent 72%),
+    radial-gradient(50% 46% at 52% 40%, rgb(56 189 248 / 0.38), transparent 70%),
+    radial-gradient(72% 62% at 60% 56%, rgb(59 130 246 / 0.24), transparent 72%);
+  filter: blur(8px);
 }
 
-/* ---------- Hero: deep green sweep (top right) + wave (bottom left) ---------- */
-.decor-hero {
-  background-color: var(--decor-off-white);
-  background-image:
-    /* warm light around the call-to-action buttons */
-    radial-gradient(34rem 20rem at 24% 80%, rgb(var(--decor-champagne) / 0.42), transparent 70%),
-    /* green glow behind the TV mockup */
-    radial-gradient(46rem 34rem at 70% 50%, rgb(168 205 178 / 0.5), transparent 70%),
-    linear-gradient(to bottom, transparent 70%, #fff);
-}
-.decor-hero::before {
-  content: "";
-  /* Phones: only the tip of the sweep shows, inside the top padding. */
-  top: -150px;
-  right: 0;
-  width: 240px;
-  aspect-ratio: 1;
-  background-image: var(--decor-sweep);
-}
-.decor-hero::after {
-  content: "";
-  bottom: 0;
-  left: -40px;
-  width: 270px;
-  aspect-ratio: 62 / 30;
-  background-image: var(--decor-wave);
+/* ---------- Curved 4K TV ---------- */
+.tv-tilt {
+  transform: rotateY(-3deg) rotateX(0.7deg);
+  transform-style: preserve-3d;
 }
 
-/* ---------- Pale corner shapes on the other sections ---------- */
-.decor-tr::before,
-.decor-tl::before,
-.decor-bl::before,
-.decor-br::before {
-  content: "";
-  width: 180px;
-  aspect-ratio: 52 / 42;
-  background-image: var(--decor-soft);
-}
-.decor-tr::before { top: 0; right: 0; }
-.decor-tl::before { top: 0; left: 0; transform: scaleX(-1); }
-.decor-bl::before { bottom: 0; left: 0; transform: scale(-1); }
-.decor-br::before { bottom: 0; right: 0; transform: scaleY(-1); }
-
-/* ---------- Ambient light & off-white → white transitions ---------- */
-.decor-white {
-  background-image:
-    radial-gradient(50rem 26rem at 50% 45%, rgb(228 238 227 / 0.65), transparent 70%),
-    linear-gradient(to bottom, transparent 75%, var(--decor-off-white));
-}
-.decor-pale {
-  background-image:
-    radial-gradient(60rem 34rem at 50% 55%, rgb(228 238 227 / 0.9), transparent 70%),
-    linear-gradient(to bottom, var(--decor-off-white), transparent 25%, transparent 75%, #fff);
-}
-/* Warm light behind a centred call-to-action at the bottom of a section. */
-.decor-cta {
-  background-image:
-    radial-gradient(26rem 13rem at 50% calc(100% - 9rem), rgb(var(--decor-champagne) / 0.4), transparent 70%),
-    radial-gradient(60rem 30rem at 50% 45%, rgb(228 238 227 / 0.75), transparent 70%);
+.tv-shell {
+  padding: 0.85%;
+  /* Elliptical radii bow the vertical edges: the read of a curved panel. */
+  border-radius: 16px / 32px;
+  background: linear-gradient(176deg, #2b3b52 0%, #111c2d 30%, #070d17 100%);
+  box-shadow:
+    /* rim light along the top edge */
+    inset 0 1px 0 rgb(255 255 255 / 0.20),
+    inset 0 -1px 0 rgb(15 23 42 / 0.6),
+    0 2px 6px rgb(15 23 42 / 0.07),
+    0 22px 46px -26px rgb(37 99 235 / 0.5),
+    0 64px 90px -56px rgb(15 23 42 / 0.55);
 }
 
-@media (min-width: 48rem) {
-  .decor-hero::before { top: 0; width: 340px; }
-  .decor-tr::before,
-  .decor-tl::before,
-  .decor-bl::before,
-  .decor-br::before { width: 300px; }
+.tv-screen {
+  border-radius: 11px / 25px;
+  background: #050b14;
 }
 
-@media (min-width: 64rem) {
-  .decor-hero::before { width: 440px; }
-  .decor-hero::after {
-    /* Keeps the tall part of the wave in the page gutter, clear of the text. */
-    left: clamp(-80px, calc(50vw - 720px), 0px);
-    width: 560px;
+/* Cylindrical shading: both vertical edges fall away, a soft highlight
+   sits just off centre. Sells the curve without a 3D mesh. */
+.tv-cylinder {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(4 10 20 / 0.52) 0%,
+      rgb(4 10 20 / 0.17) 7%,
+      rgb(4 10 20 / 0) 22%,
+      rgb(255 255 255 / 0.05) 46%,
+      rgb(4 10 20 / 0) 76%,
+      rgb(4 10 20 / 0.19) 92%,
+      rgb(4 10 20 / 0.54) 100%
+    ),
+    radial-gradient(135% 44% at 50% -10%, rgb(255 255 255 / 0.13), transparent 60%),
+    radial-gradient(125% 40% at 50% 110%, rgb(4 10 20 / 0.42), transparent 62%);
+}
+
+/* Glass: one soft diagonal sheen and a cool reflected tint, both low. */
+.tv-glass {
+  background:
+    linear-gradient(118deg, rgb(255 255 255 / 0.15) 0%, rgb(255 255 255 / 0.05) 15%, transparent 34%),
+    linear-gradient(300deg, rgb(56 189 248 / 0.10) 0%, transparent 38%);
+}
+
+/* Stand — the metal fades out at both ends instead of stopping on a line. */
+.tv-neck {
+  margin-inline: auto;
+  height: 2rem;
+  width: 2.6%;
+  min-width: 0.6rem;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #0a111d, #35465f 44%, #0e1826);
+}
+
+.tv-base {
+  margin: 0.1rem auto 0;
+  height: 0.55rem;
+  width: 30%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgb(15 23 42 / 0) 0%,
+    #1a2640 16%,
+    #475972 50%,
+    #1a2640 84%,
+    rgb(15 23 42 / 0) 100%
+  );
+}
+
+/* Contact shadow plus the blue light the panel throws on the surface. */
+.tv-ground {
+  position: relative;
+  margin: 0.35rem auto 0;
+  width: 64%;
+  height: 2.4rem;
+  background:
+    radial-gradient(closest-side, rgb(15 23 42 / 0.24), rgb(15 23 42 / 0.09) 54%, transparent 78%),
+    radial-gradient(closest-side at 50% 40%, rgb(56 189 248 / 0.26), transparent 70%);
+  filter: blur(11px);
+}
+
+/* ---------- Overlapping phone ---------- */
+.phone-tilt {
+  transform: rotateY(-5deg) rotateZ(-1deg);
+  transform-style: preserve-3d;
+}
+
+.phone-shell {
+  padding: 4.5%;
+  border-radius: 2rem;
+  background: linear-gradient(170deg, #2e3f57 0%, #121d2e 34%, #080e18 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 2px 5px rgb(15 23 42 / 0.08),
+    0 26px 50px -28px rgb(37 99 235 / 0.55),
+    0 44px 64px -44px rgb(15 23 42 / 0.6);
+}
+
+.phone-glass {
+  background: linear-gradient(126deg, rgb(255 255 255 / 0.14) 0%, transparent 32%);
+}
+
+@media (max-width: 47.99rem) {
+  /* Head-on below md: the tilt costs legibility more than it adds depth. */
+  .tv-tilt,
+  .phone-tilt {
+    transform: none;
   }
-}
-
-@media (min-width: 80rem) {
-  .decor-hero::before { width: 620px; }
-  .decor-tr::before,
-  .decor-tl::before,
-  .decor-bl::before,
-  .decor-br::before { width: 440px; }
-
-  /* Mirrored deep green wave, only where the side margins are wide enough. */
-  .decor-wave-end::after {
-    content: "";
-    right: 0;
-    bottom: 0;
-    width: 480px;
-    aspect-ratio: 62 / 30;
-    background-image: var(--decor-wave);
-    transform: scaleX(-1);
-  }
-}
-
-@media (min-width: 100rem) {
-  .decor-hero::before { width: 720px; }
 }

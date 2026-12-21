@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import GuaranteeBanner from '../components/GuaranteeBanner.astro';
+import { siteConfig, planLengths } from '../data/siteConfig';
+import { business } from '../data/business';
+import type { IconName } from '../data/icons';
+
+const { brand, devicePolicy } = siteConfig;
+const { liveChannels, vodTitles, catchUpDays, countries } = business.catalogue;
+
+const principles: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'message',
+    title: 'A person, not a portal',
+    text: 'You order in a WhatsApp chat and you get help in the same chat. No account to create, no ticket queue, no call centre.',
+  },
+  {
+    icon: 'tv',
+    title: 'Your devices, not ours',
+    text: 'We do not sell boxes. The service runs on the TV, stick, phone, tablet or computer you already own, through a player app you choose.',
+  },
+  {
+    icon: 'shield',
+    title: 'Paid for what works',
+    text: 'If the playlist stops working and we cannot fix it, we refund you. That is the whole promise, and it is written down.',
+  },
+  {
+    icon: 'sparkles',
+    title: 'Quality over quantity',
+    text: 'A big catalogue is easy. A picture that holds up during a live match is the part that takes work, so that is where ours goes.',
+  },
+];
+
+const steps = [
+  { title: 'Pick a plan', text: `Subscriptions run for ${planLengths}. The longer the plan, the lower the monthly cost.` },
+  { title: 'Order on WhatsApp', text: 'Tell us which plan you want. We confirm the details with you in the chat.' },
+  { title: 'Get your login', text: 'We send your playlist details and the app that suits your device.' },
+  { title: 'Install and watch', text: 'Most setups take a few minutes. If yours does not, we walk you through it.' },
+];
+
+const facts = [
+  { value: liveChannels, label: 'Live channels' },
+  { value: vodTitles, label: 'Movies & series' },
+  { value: `${catchUpDays} days`, label: 'Catch-up TV' },
+  { value: countries, label: 'Countries covered' },
+];
+---
+
+<BaseLayout
+  title="About Us"
+  description={`Who ${brand.name} is, how the service works, and what we promise: live TV and on-demand in 4K, ordered and supported entirely on WhatsApp.`}
+>
+  <PageHero
+    eyebrow="About us"
+    title={`${brand.name} in plain terms`}
+    subtitle="A streaming subscription you order in a chat, run on the devices you already own, and stop paying for if it does not work."
+  />
+
+  <!-- What we are -->
+  <section class="container-page pt-16">
+    <div class="mx-auto max-w-3xl">
+      <p class="text-xl leading-relaxed text-slate/80">
+        {brand.name} is an IPTV service. You subscribe for a period, we send you a playlist, and that playlist plays
+        live television and an on-demand library on the screens in your home.
+      </p>
+      <p class="mt-6 text-lg leading-relaxed text-slate/70">
+        There is no hardware to buy and nothing to install on our side. What we provide is streaming access and the
+        technical support that goes with it — getting it working on your device, keeping it working, and telling you
+        honestly when something is a problem at your end rather than ours.
+      </p>
+      <p class="mt-6 text-lg leading-relaxed text-slate/70">
+        Subscribers are responsible for complying with the laws and regulations of their own country.
+      </p>
+      <GuaranteeBanner />
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <section class="section">
+    <div class="container-page">
+      <div class="relative overflow-hidden rounded-[2rem] bg-navy p-8 text-white sm:p-12">
+        <div class="bg-dots-light pointer-events-none absolute inset-0" aria-hidden="true"></div>
+        <div class="relative">
+          <h2 class="text-center text-2xl font-bold !text-white sm:text-3xl">What a subscription includes</h2>
+          <dl class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              facts.map((f) => (
+                <div class="rounded-2xl bg-white/5 p-6 text-center">
+                  <dt class="font-display text-3xl font-extrabold text-sky">{f.value}</dt>
+                  <dd class="mt-1.5 text-sm text-white/65">{f.label}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-white/60">
+            {devicePolicy.detail} Every plan includes the TV guide, 4K and Full HD streams where the channel provides
+            them, and support on WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="section pt-0">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl">How we work</h2>
+        <p class="mt-5 text-lg leading-relaxed text-slate/70">
+          Four things we decided early, and have not changed since.
+        </p>
+      </div>
+      <div class="mt-14 grid gap-5 sm:grid-cols-2">
+        {
+          principles.map((p) => (
+            <article class="card card-hover flex flex-col p-7">
+              <span class="icon-tile">
+                <Icon name={p.icon} class="size-6" />
+              </span>
+              <h3 class="mt-6 text-xl font-bold">{p.title}</h3>
+              <p class="mt-2 leading-relaxed text-slate/70">{p.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting started -->
+  <section class="section pt-0">
+    <div class="container-page">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl">Getting started</h2>
+      </div>
+      <ol class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map((s, i) => (
+            <li class="card flex flex-col p-7">
+              <span class="inline-flex size-10 items-center justify-center rounded-xl bg-azure-soft font-display text-base font-extrabold text-azure-ink">
+                {i + 1}
+              </span>
+              <h3 class="mt-5 text-lg font-bold">{s.title}</h3>
+              <p class="mt-2 flex-1 leading-relaxed text-slate/70">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>

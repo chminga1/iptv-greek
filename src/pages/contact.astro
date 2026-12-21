@@ -77,8 +77,8 @@ const topics: { value: string; label: string; icon: IconName }[] = [
 ];
 
 const inputClass =
-  'mt-2 w-full rounded-2xl border border-forest/15 bg-canvas/60 px-4 py-3.5 text-ink placeholder:text-ink/40 transition focus:border-forest/40 focus:bg-white focus:ring-4 focus:ring-mint/40 focus:outline-none';
-const labelClass = 'block text-sm font-semibold text-forest';
+  'mt-2 w-full rounded-2xl border border-navy/15 bg-ice/60 px-4 py-3.5 text-slate placeholder:text-slate/40 transition focus:border-navy/40 focus:bg-white focus:ring-4 focus:ring-sky-pale/40 focus:outline-none';
+const labelClass = 'block text-sm font-semibold text-navy';
 ---
 
 <BaseLayout
@@ -90,13 +90,23 @@ const labelClass = 'block text-sm font-semibold text-forest';
     title="Talk to our team"
     subtitle="Questions, orders, setup advice or a free trial: message us on WhatsApp."
   >
-    {
-      responseTime && (
-        <p class="inline-flex items-center gap-2.5 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-white shadow-lift">
-          Average reply time: <span class="text-gold">{responseTime}</span>
-        </p>
-      )
-    }
+    <div class="flex flex-col items-center gap-5">
+      <a
+        href={whatsappLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-sky btn-lg neon font-bold text-navy"
+      >
+        <Icon name="whatsapp" class="size-5" /> Chat on WhatsApp
+      </a>
+      {
+        responseTime && (
+          <p class="inline-flex items-center gap-2.5 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white shadow-lift">
+            Average reply time: <span class="text-sky">{responseTime}</span>
+          </p>
+        )
+      }
+    </div>
   </PageHero>
 
   <!-- Quick actions -->
@@ -111,29 +121,29 @@ const labelClass = 'block text-sm font-semibold text-forest';
               rel={c.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
               class:list={[
                 'group flex h-full flex-col rounded-3xl p-7 transition duration-300 hover:-translate-y-1',
-                c.primary ? 'bg-forest text-white shadow-lift' : 'card hover:shadow-lift',
+                c.primary ? 'bg-navy text-white shadow-lift' : 'card hover:shadow-lift',
               ]}
             >
               <div class="flex items-center justify-between">
                 <span
                   class:list={[
                     'inline-flex size-12 items-center justify-center rounded-2xl',
-                    c.primary ? 'bg-mint text-forest' : 'bg-mint-soft text-forest',
+                    c.primary ? 'bg-sky-pale text-navy' : 'bg-sky-soft text-navy',
                   ]}
                 >
                   <Icon name={c.icon} class="size-6" />
                 </span>
                 {c.primary && (
-                  <span class="rounded-full bg-gold px-3 py-1 text-xs font-bold text-forest-deep">Recommended</span>
+                  <span class="rounded-full bg-sky px-3 py-1 text-xs font-bold text-navy-deep">Recommended</span>
                 )}
               </div>
               <h2 class:list={['mt-6 text-xl font-bold', c.primary && '!text-white']}>{c.title}</h2>
-              <p class:list={['mt-1.5 flex-1 text-sm', c.primary ? 'text-white/70' : 'text-ink/65']}>{c.text}</p>
-              <p class:list={['mt-5 text-sm font-medium', c.primary ? 'text-mint' : 'text-forest']}>{c.detail}</p>
+              <p class:list={['mt-1.5 flex-1 text-sm', c.primary ? 'text-white/70' : 'text-slate/65']}>{c.text}</p>
+              <p class:list={['mt-5 text-sm font-medium', c.primary ? 'text-sky-pale' : 'text-navy']}>{c.detail}</p>
               <span
                 class:list={[
                   'mt-4 inline-flex items-center gap-1.5 text-sm font-semibold',
-                  c.primary ? 'text-gold' : 'text-forest',
+                  c.primary ? 'text-sky' : 'text-navy',
                 ]}
               >
                 {c.action}
@@ -150,9 +160,9 @@ const labelClass = 'block text-sm font-semibold text-forest';
   <section class="section">
     <div class="container-page grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <p class="eyebrow"><span class="size-1.5 rounded-full bg-gold"></span> Free trial & enquiries</p>
+        <p class="eyebrow"><span class="size-1.5 rounded-full bg-sky"></span> Free trial & enquiries</p>
         <h2 class="mt-5 text-3xl font-bold sm:text-4xl">{formEnabled ? 'Send us a message' : 'How can we help?'}</h2>
-        <p class="mt-4 text-lg text-ink/70">
+        <p class="mt-4 text-lg text-slate/70">
           {
             formEnabled
               ? "Fill in the form and we'll get back to you."
@@ -167,8 +177,8 @@ const labelClass = 'block text-sm font-semibold text-forest';
                   <Icon name={i.icon} class="size-5" />
                 </span>
                 <div>
-                  <p class="font-semibold text-forest">{i.title}</p>
-                  <p class="text-sm text-ink/65">{i.text}</p>
+                  <p class="font-semibold text-navy">{i.title}</p>
+                  <p class="text-sm text-slate/65">{i.text}</p>
                 </div>
               </li>
             ))
@@ -186,7 +196,7 @@ const labelClass = 'block text-sm font-semibold text-forest';
                   <div class="mt-3 grid gap-3 sm:grid-cols-3">
                     {
                       topics.map((o, i) => (
-                        <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-forest/15 bg-canvas/60 px-4 py-3.5 text-sm font-semibold text-forest transition has-checked:border-forest has-checked:bg-forest has-checked:text-white">
+                        <label class="flex cursor-pointer items-center gap-3 rounded-2xl border border-navy/15 bg-ice/60 px-4 py-3.5 text-sm font-semibold text-navy transition has-checked:border-navy has-checked:bg-navy has-checked:text-white">
                           <input type="radio" name="topic" value={o.value} checked={i === 0} class="sr-only" />
                           <Icon name={o.icon} class="size-5" />
                           {o.label}
@@ -207,7 +217,7 @@ const labelClass = 'block text-sm font-semibold text-forest';
                   </div>
                   <div>
                     <label for="whatsapp" class={labelClass}>
-                      WhatsApp number <span class="font-normal text-ink/50">(optional)</span>
+                      WhatsApp number <span class="font-normal text-slate/50">(optional)</span>
                     </label>
                     <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 000 0000" class={inputClass} />
                   </div>
@@ -237,8 +247,8 @@ const labelClass = 'block text-sm font-semibold text-forest';
                   </div>
                 </div>
 
-                <label class="mt-6 flex items-start gap-3 text-sm text-ink/70">
-                  <input type="checkbox" name="consent" required class="mt-0.5 size-4 rounded accent-forest" />
+                <label class="mt-6 flex items-start gap-3 text-sm text-slate/70">
+                  <input type="checkbox" name="consent" required class="mt-0.5 size-4 rounded accent-navy" />
                   I agree to be contacted by email or WhatsApp about my request.
                 </label>
 
@@ -250,23 +260,23 @@ const labelClass = 'block text-sm font-semibold text-forest';
                 <p id="form-error" class="mt-6 hidden rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
 
                 <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <button type="submit" class="btn btn-gold btn-lg w-full sm:w-auto" data-submit>
+                  <button type="submit" class="btn btn-sky btn-lg w-full sm:w-auto" data-submit>
                     <span data-submit-label>Send request</span>
                     <Icon name="send" class="size-4" />
                   </button>
-                  {responseTime && <p class="text-xs text-ink/50">Average reply time: {responseTime}</p>}
+                  {responseTime && <p class="text-xs text-slate/50">Average reply time: {responseTime}</p>}
                 </div>
               </form>
 
               <div id="form-success" hidden tabindex="-1" class="card p-10 text-center sm:p-14" role="status">
-                <span class="icon-tile mx-auto size-16 bg-forest text-mint">
+                <span class="icon-tile mx-auto size-16 bg-navy text-sky-pale">
                   <Icon name="check" class="size-8" stroke={2.5} />
                 </span>
                 <h2 class="mt-6 text-3xl font-bold">Request received!</h2>
-                <p class="mx-auto mt-3 max-w-md text-ink/70">
+                <p class="mx-auto mt-3 max-w-md text-slate/70">
                   Thanks for reaching out. Your message has been sent. Prefer to chat?
                 </p>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-forest mt-8">
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-azure mt-8">
                   <Icon name="whatsapp" class="size-4" /> Continue on WhatsApp
                 </a>
               </div>
@@ -285,10 +295,10 @@ const labelClass = 'block text-sm font-semibold text-forest';
                       <Icon name={q.icon} class="size-6" />
                     </span>
                     <span class="min-w-0 flex-1">
-                      <span class="block font-display text-lg font-bold text-forest">{q.label}</span>
-                      <span class="mt-1 block text-sm text-ink/70">{q.text}</span>
+                      <span class="block font-display text-lg font-bold text-navy">{q.label}</span>
+                      <span class="mt-1 block text-sm text-slate/70">{q.text}</span>
                     </span>
-                    <Icon name="arrow-right" class="size-5 shrink-0 text-forest transition-transform group-hover:translate-x-1" />
+                    <Icon name="arrow-right" class="size-5 shrink-0 text-navy transition-transform group-hover:translate-x-1" />
                   </a>
                 </li>
               ))}

@@ -18,6 +18,19 @@ export interface NavLink {
   href: string;
 }
 
+/** A nav entry that opens a small menu instead of navigating. */
+export interface NavGroup {
+  label: string;
+  children: NavLink[];
+}
+
+export type NavItem = NavLink | NavGroup;
+
+/** Narrowing helper used by the navbar. */
+export function isNavGroup(item: NavItem): item is NavGroup {
+  return 'children' in item;
+}
+
 export interface PricingPlan {
   id: string;
   name: string;
@@ -55,20 +68,25 @@ export function whatsappLink(message: string = whatsappMessage): string {
 
 export const siteConfig = {
   brand: {
-    name: 'Verdant TV',
-    shortName: 'Verdant',
+    name: 'IPTV Greek',
+    shortName: 'IPTV Greek',
     tagline: 'Premium IPTV, thoughtfully delivered.',
-    description: `Verdant TV is a premium IPTV service with ${business.catalogue.liveChannels} live channels and ${business.catalogue.vodTitles} movies & series in up to 4K, on every major device.`,
+    description: `IPTV Greek is a premium IPTV service with ${business.catalogue.liveChannels} live channels and ${business.catalogue.vodTitles} movies & series in up to 4K, on every major device.`,
     /** Text used for the wordmark next to the logo icon. */
-    logoText: 'Verdant',
-    logoAccent: 'TV',
-    /** Initial shown inside the logo mark. */
-    logoMark: 'V',
+    logoText: 'IPTV',
+    logoAccent: ' Greek',
+    /**
+     * Logo mark image, root-relative (a file in public/). Empty falls back to
+     * the `logoMark` initial drawn on a navy tile.
+     */
+    logoMarkSrc: '/logo-mark.png',
+    /** Initial shown inside the logo mark when logoMarkSrc is empty. */
+    logoMark: 'G',
   },
 
   seo: {
-    titleTemplate: '%s · Verdant TV',
-    defaultTitle: 'Verdant TV — Premium 4K IPTV for Every Screen',
+    titleTemplate: '%s · IPTV Greek',
+    defaultTitle: 'IPTV Greek — Premium 4K IPTV for Every Screen',
     /** Absolute or root-relative path to the default social sharing image. */
     ogImage: '/og-image.png',
     /** e.g. '@yourbrand'. Leave empty to omit the tag. */
@@ -204,7 +222,16 @@ export const siteConfig = {
     { label: 'Blog', href: '/blog' },
     { label: 'FAQ', href: '/faq' },
     { label: 'Contact', href: '/contact' },
-  ] satisfies NavLink[],
+    {
+      label: 'More',
+      children: [
+        { label: 'About', href: '/about' },
+        { label: 'Terms', href: '/terms' },
+        { label: 'Refund', href: '/refund' },
+        { label: 'Privacy', href: '/privacy' },
+      ],
+    },
+  ] satisfies NavItem[],
 
   /** Both buttons open WhatsApp; messages are set at the top of this file. */
   navCtas: {
@@ -235,16 +262,16 @@ export const siteConfig = {
       {
         title: 'Company',
         links: [
+          { label: 'About Us', href: '/about' },
           { label: 'Contact', href: '/contact' },
-          ...(business.guarantee ? [{ label: 'Refund Policy', href: '/pricing#faq' }] : []),
-          // Links with an empty href are hidden. Create the pages first, then add their URLs.
-          { label: 'Terms of Service', href: '' },
-          { label: 'Privacy Policy', href: '' },
+          ...(business.guarantee ? [{ label: 'Refund Policy', href: '/refund' }] : []),
+          { label: 'Terms of Service', href: '/terms' },
+          { label: 'Privacy Policy', href: '/privacy' },
         ],
       },
     ] satisfies FooterColumn[],
     disclaimer:
-      'Verdant TV provides streaming access and technical support. Subscribers are responsible for complying with the laws and regulations of their country.',
+      'IPTV Greek provides streaming access and technical support. Subscribers are responsible for complying with the laws and regulations of their country.',
   },
 };
 

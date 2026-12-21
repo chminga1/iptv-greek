@@ -10,9 +10,9 @@ interface Props {
 const { eyebrow, title, subtitle } = Astro.props;
 ---
 
-<section class="relative overflow-hidden border-b border-forest/10">
+<section class="relative overflow-hidden border-b border-navy/10">
   <div class="bg-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"></div>
-  <div class="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-mint/30 blur-3xl"></div>
+  <div class="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-sky-pale/30 blur-3xl"></div>
   <div class="container-page relative pt-16 pb-16 md:pt-24 md:pb-20">
     <SectionHeading as="h1" eyebrow={eyebrow} title={title} subtitle={subtitle} />
     {
