@@ -1,0 +1,22 @@
+{
+  // Cloudflare Workers deployment for this STATIC Astro site.
+  //
+  // This file must exist and stay committed. Without it, `wrangler deploy`
+  // runs its own auto-configuration, which installs the Cloudflare SSR
+  // adapter (`astro add cloudflare`) and then breaks `npm run build`:
+  // the adapter expects a `cloudflare.config.ts` this project does not
+  // need, because the site has no server routes.
+  //
+  // There is no "main" worker script on purpose: `astro build` writes plain
+  // HTML, CSS, images and JavaScript to dist/, and Cloudflare serves those
+  // files directly.
+  "name": "iptv-greek",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    // Output of `npm run build`.
+    "directory": "./dist",
+    // Serve dist/404.html for an unknown URL, so visitors get the site's own
+    // 404 page instead of a bare Cloudflare error.
+    "not_found_handling": "404-page"
+  }
+}
