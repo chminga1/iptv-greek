@@ -21,7 +21,7 @@ Three things happen at once during a big match, and each one makes streaming har
 
 **There is no buffer to hide behind.** On-demand video is pre-recorded, so a player can quietly download thirty seconds ahead and smooth over a bump you never notice. Live television cannot do that — the content does not exist yet. The player holds a few seconds at most, which means a brief interruption that on-demand video would absorb silently becomes a visible freeze.
 
-Put those together and live sport becomes a stress test. Everything else in your week is the easy case.
+Each of those three is survivable on its own. They simply never arrive on their own — a match is where all three turn up together.
 
 ## The timing tells you almost everything
 
