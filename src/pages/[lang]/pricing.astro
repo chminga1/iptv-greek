@@ -1,16 +1,24 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import PricingGrid from '../components/PricingGrid.astro';
-import Accordion from '../components/Accordion.astro';
-import Icon from '../components/Icon.astro';
-import PillarGuides from '../components/PillarGuides.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import { business } from '../data/business';
-import { formatPrice, perMonth, planLengths, planOrderLink, savingsPercent, siteConfig, whatsappLink } from '../data/siteConfig';
-import { pillarFaqs } from '../data/faqs';
-import type { IconName } from '../data/icons';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import PricingGrid from '../../components/PricingGrid.astro';
+import Accordion from '../../components/Accordion.astro';
+import Icon from '../../components/Icon.astro';
+import PillarGuides from '../../components/PillarGuides.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getBusiness } from '../../data/business';
+import { getSite, formatPrice, perMonth, savingsPercent, whatsappLink } from '../../data/siteConfig';
+import { getFaqs } from '../../data/faqs';
+import type { IconName } from '../../data/icons';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = useLang(Astro.url);
+const { planLengths, planOrderLink, siteConfig } = getSite(lang);
+const business = getBusiness(lang);
+const { pillarFaqs } = getFaqs(lang);
 
 const { pricing, devicePolicy, planComparison } = siteConfig;
 const { paymentMethods, guarantee } = business;

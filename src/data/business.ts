@@ -5,9 +5,13 @@
  *  Rule: null, '' or [] means "not confirmed", and the site then hides that
  *  claim everywhere (pages, FAQs, footer). Only enter what is true for the
  *  project. Never put these facts directly in a page.
+ *
+ *  Text is written in both languages: t('English', 'Ελληνικά').
+ *  Numbers and dates are the same in both, so they are written once.
  * ============================================================================
  */
 import type { IconName } from './icons';
+import { translator, type Lang } from '../i18n';
 
 interface Guarantee {
   days: number;
@@ -20,7 +24,7 @@ interface Infrastructure {
   stats: { value: string; label: string }[];
 }
 
-interface Business {
+export interface Business {
   catalogue: { liveChannels: string; vodTitles: string; catchUpDays: number; countries: string };
   heroBadge: string;
   trustPoints: string[];
@@ -36,32 +40,46 @@ interface Business {
   infrastructure: Infrastructure | null;
 }
 
-export const business: Business = {
-  /* SAMPLE DATA: replace with the real catalogue of each project. */
-  catalogue: {
-    liveChannels: '22,000+',
-    vodTitles: '45,000+',
-    catchUpDays: 7,
-    countries: '90+',
-  },
+/** The business facts, in one language. */
+export function getBusiness(lang: Lang): Business {
+  const t = translator(lang);
 
-  /* Short home page labels. Keep them factual. */
-  heroBadge: '4K IPTV Streaming · Live TV & On Demand',
-  trustPoints: ['4K & Full HD', 'WhatsApp Ordering', 'TV Guide Included'],
+  return {
+    /* Confirmed catalogue figures. */
+    catalogue: {
+      liveChannels: '45,000+',
+      vodTitles: '75,000+',
+      catchUpDays: 7,
+      countries: '90+',
+    },
 
-  /* NOT CONFIRMED: hidden until filled in. */
-  trialLength: null, // e.g. '24-hour'
-  deliveryTime: null, // e.g. 'within 2 hours'
-  deliveryChannel: null, // e.g. 'WhatsApp' or 'email'
-  paymentMethods: [], // e.g. ['Visa', 'PayPal']
-  renewalPolicy: null, // full sentence, added to the renewal FAQ
-  planChangePolicy: null, // full sentence, added to the upgrade FAQ
-  guarantee: {
-    days: 7,
-    title: '7-Day Refund Guarantee',
-    text: 'If your playlist stops working and our team cannot fix it within 7 days, message us on WhatsApp and we refund your subscription.',
-  },
-  supportHours: null, // e.g. '9:00 - 22:00, every day'
-  responseTime: null, // e.g. 'under 1 hour'
-  infrastructure: null, // server facts for the Features page: { items: [...], stats: [...] }
-};
+    /* Short home page labels. Keep them factual. */
+    heroBadge: t('4K IPTV Streaming · Live TV & On Demand', 'Streaming IPTV 4K · Ζωντανή TV & On Demand'),
+    trustPoints: [
+      t('4K & Full HD', '4K & Full HD'),
+      t('WhatsApp Ordering', 'Παραγγελία στο WhatsApp'),
+      t('TV Guide Included', 'Με πρόγραμμα TV'),
+    ],
+
+    /* NOT CONFIRMED: hidden until filled in. */
+    trialLength: null, // e.g. t('24-hour', '24ωρη')
+    deliveryTime: null, // e.g. t('within 2 hours', 'μέσα σε 2 ώρες')
+    deliveryChannel: null, // e.g. 'WhatsApp'
+    paymentMethods: [], // e.g. ['Visa', 'PayPal']
+    renewalPolicy: null, // full sentence, added to the renewal FAQ
+    planChangePolicy: null, // full sentence, added to the upgrade FAQ
+    supportHours: null, // e.g. '9:00 - 22:00'
+    responseTime: null, // e.g. t('under 1 hour', 'κάτω από 1 ώρα')
+    infrastructure: null, // server facts for the Features page
+
+    /* CONFIRMED. */
+    guarantee: {
+      days: 7,
+      title: t('7-Day Refund Guarantee', 'Εγγύηση Επιστροφής 7 Ημερών'),
+      text: t(
+        'If your playlist stops working and our team cannot fix it within 7 days, message us on WhatsApp and we refund your subscription.',
+        'Αν η λίστα σας σταματήσει να λειτουργεί και η ομάδα μας δεν μπορεί να το διορθώσει μέσα σε 7 ημέρες, στείλτε μας μήνυμα στο WhatsApp και επιστρέφουμε τα χρήματα της συνδρομής σας.'
+      ),
+    },
+  };
+}

@@ -1,16 +1,30 @@
 ---
 import { render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
-import BlogCard from '../../components/BlogCard.astro';
-import { siteConfig, whatsappLink } from '../../data/siteConfig';
-import { business } from '../../data/business';
-import { pillarOf } from '../../data/pillars';
-import { formatDate, getPublishedPosts, readingTime, relatedPosts, type BlogPost } from '../../utils/blog';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+import BlogCard from '../../../components/BlogCard.astro';
+import { getSite, whatsappLink } from '../../../data/siteConfig';
+import { getBusiness } from '../../../data/business';
+import { pillarLink, pillarOf } from '../../../data/pillars';
+import { langs, useLang } from '../../../i18n';
+import {
+  formatDate,
+  getPublishedPosts,
+  postSlug,
+  readingTime,
+  relatedPosts,
+  type BlogPost,
+} from '../../../utils/blog';
 
 export async function getStaticPaths() {
-  const posts = await getPublishedPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+  const paths = [];
+  for (const lang of langs) {
+    const posts = await getPublishedPosts(lang);
+    for (const post of posts) {
+      paths.push({ params: { lang, slug: postSlug(post) }, props: { post, all: posts } });
+    }
+  }
+  return paths;
 }
 
 interface Props {
@@ -19,12 +33,16 @@ interface Props {
 }
 
 const { post, all } = Astro.props;
+const { lang, link } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
+const business = getBusiness(lang);
 const { title, description, cluster, pubDate, updatedDate, author, cover, coverAlt } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingTime(post.body);
 const related = relatedPosts(post, all);
 const pillar = pillarOf(cluster);
+const articleLink = pillarLink(cluster, lang);
 ---
 
 <BaseLayout title={title} description={description} type="article" publishedTime={pubDate.toISOString()}>
@@ -37,7 +55,7 @@ const pillar = pillarOf(cluster);
           <ol class="flex flex-wrap items-center gap-2">
             <li><a href="/" class="hover:text-navy">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="/blog" class="hover:text-navy">Blog</a></li>
+            <li><a href={link('/blog')} class="hover:text-navy">Blog</a></li>
           </ol>
         </nav>
         <h1 class="mt-8 max-w-4xl text-4xl leading-[1.08] font-extrabold sm:text-5xl">{title}</h1>
@@ -51,12 +69,12 @@ const pillar = pillarOf(cluster);
           </span>
           <span class="flex items-center gap-1.5">
             <Icon name="calendar" class="size-4" />
-            <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
           </span>
           {
             updatedDate && (
               <span>
-                Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+                Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang)}</time>
               </span>
             )
           }
@@ -107,8 +125,8 @@ const pillar = pillarOf(cluster);
 
         <!-- Link to the main page this article supports -->
         <p class="mt-10 text-lg text-slate/80">
-          {pillar.articleLink.text}{' '}
-          <a href={pillar.path} class="font-semibold text-navy underline decoration-sky decoration-2 underline-offset-4 hover:text-navy-soft">{pillar.articleLink.label}</a>
+          {articleLink.text}{' '}
+          <a href={link(pillar.path)} class="font-semibold text-navy underline decoration-sky decoration-2 underline-offset-4 hover:text-navy-soft">{articleLink.label}</a>
         </p>
 
         <!-- Bottom CTA -->
@@ -123,7 +141,7 @@ const pillar = pillarOf(cluster);
             </div>
             <div class="flex shrink-0 flex-col gap-3 sm:flex-row md:flex-col">
               <a href={siteConfig.navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-sky neon">Request Free Trial</a>
-              <a href="/pricing" class="btn btn-light">View Plans</a>
+              <a href={link('/pricing')} class="btn btn-light">View Plans</a>
             </div>
           </div>
         </aside>
@@ -190,7 +208,7 @@ const pillar = pillarOf(cluster);
         <div class="container-page">
           <div class="flex items-end justify-between gap-6">
             <h2 class="text-3xl font-bold">Keep reading</h2>
-            <a href="/blog" class="btn btn-ghost shrink-0">
+            <a href={link('/blog')} class="btn btn-ghost shrink-0">
               All articles <Icon name="arrow-right" class="size-4" />
             </a>
           </div>

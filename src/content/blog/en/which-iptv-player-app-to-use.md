@@ -38,7 +38,7 @@ Start here. In practice, the device narrows the field to one or two sensible opt
 
 Samsung runs Tizen; LG runs webOS. Neither is Android, so the big Android TV players simply do not exist for them. Your choice is between the handful of apps published in those stores, and in practice that means **IBO Player** for most people.
 
-The appeal is that nothing else is needed. No stick, no box, no extra remote, no second HDMI input. You install from the TV's own store and the television you already own becomes the whole setup. That is genuinely the shortest path from subscribing to watching, and it is why [our Smart TV setup guide](/devices#smart-tv) is built around it.
+The appeal is that nothing else is needed. No stick, no box, no extra remote, no second HDMI input. You install from the TV's own store and the television you already own becomes the whole setup. That is genuinely the shortest path from subscribing to watching, and it is why [our Smart TV setup guide](/en/devices#smart-tv) is built around it.
 
 The trade-off is that Tizen and webOS apps tend to be simpler than their Android cousins. The interfaces are plainer, updates arrive more slowly, and the deep customisation that Android TV users enjoy mostly is not there.
 
@@ -46,7 +46,7 @@ The trade-off is that Tizen and webOS apps tend to be simpler than their Android
 
 This is where the good apps live. A Fire Stick runs a version of Android, which opens the door to the full range of players — and the one most people land on is **TiviMate**.
 
-TiviMate is built for one thing: watching live television with a remote control in your hand. Channel switching is quick, the guide layout is the closest thing to a traditional cable box, and the recording and favourites handling is a cut above anything else in this list. If you mainly watch live channels and you own a Fire Stick, this is the combination to beat. [Our Fire Stick guide](/devices#fire-stick) walks through it.
+TiviMate is built for one thing: watching live television with a remote control in your hand. Channel switching is quick, the guide layout is the closest thing to a traditional cable box, and the recording and favourites handling is a cut above anything else in this list. If you mainly watch live channels and you own a Fire Stick, this is the combination to beat. [Our Fire Stick guide](/en/devices#fire-stick) walks through it.
 
 Two honest caveats. TiviMate's best features sit behind a paid tier, so there is a small ongoing cost on top of your subscription. And it is an Android app — if you later move to a Samsung TV and ditch the stick, you cannot take it with you.
 
@@ -54,7 +54,7 @@ Two honest caveats. TiviMate's best features sit behind a paid tier, so there is
 
 Both Android and iOS have plenty of options, and this is the category where **IPTV Smarters Pro** earns its place. It is the most portable choice in the list: the same app, with a broadly similar layout, on your phone, your tablet and your laptop.
 
-Mobile is also where people underestimate how much they will use the service. Watching a match on a train is the feature nobody signs up for and everybody ends up using. [The mobile guide](/devices#mobile) covers both platforms.
+Mobile is also where people underestimate how much they will use the service. Watching a match on a train is the feature nobody signs up for and everybody ends up using. [The mobile guide](/en/devices#mobile) covers both platforms.
 
 ### Windows and macOS
 
@@ -62,11 +62,11 @@ On a computer you have the widest choice and the lowest stakes, because you can 
 
 **VLC** deserves a mention because almost everyone already has it. Point it at an M3U playlist and it will play your channels today, with no account and no setup. It is the fastest possible way to check that your credentials work.
 
-What it will not do is behave like a television. No TV guide, no favourites, no catch-up, no channel grid worth the name — just a long flat list of channel names. VLC is a brilliant diagnostic tool and a poor daily driver. Use it to prove the service works, then install something designed for watching. [The computer guide](/devices#computer) has both routes.
+What it will not do is behave like a television. No TV guide, no favourites, no catch-up, no channel grid worth the name — just a long flat list of channel names. VLC is a brilliant diagnostic tool and a poor daily driver. Use it to prove the service works, then install something designed for watching. [The computer guide](/en/devices#computer) has both routes.
 
 ### MAG boxes and Apple TV
 
-These two sit together on [our devices page](/devices#mag-apple-tv) because they share a personality: remote-first, simple, and close to the cable-box experience that older members of the household already understand.
+These two sit together on [our devices page](/en/devices#mag-apple-tv) because they share a personality: remote-first, simple, and close to the cable-box experience that older members of the household already understand.
 
 A MAG box runs its own portal software, so there is no app shopping to do at all — the box is the player. Apple TV has native options that feel appropriately Apple-like. Neither is the most configurable choice. Both are excellent when the goal is that nobody has to ask how it works.
 
@@ -84,7 +84,7 @@ Apps differ in three practical ways:
 2. **How they lay it out.** A proper horizontal timeline, with channels down the side and time across the top, is far easier to read at three metres than a vertical list.
 3. **How they handle gaps.** Not every channel in any service has full guide data. Good apps show the channel cleanly and let you watch it. Weaker ones show a blank row that looks like something is broken.
 
-This is also the most common source of confused support messages — a half-empty guide looks like a fault and usually is not one. [Our FAQ covers what an empty guide normally means](/faq), and it is worth reading before you blame the app.
+This is also the most common source of confused support messages — a half-empty guide looks like a fault and usually is not one. [Our FAQ covers what an empty guide normally means](/en/faq), and it is worth reading before you blame the app.
 
 ## Paid or free: what the money actually buys
 
@@ -106,7 +106,7 @@ Across devices, the same handful of mistakes account for most first-night failur
 
 **Skipping the guide step.** In several apps the playlist and the guide are configured separately. Add the playlist, see channels, assume you are done — and then wonder for a week why the guide is empty.
 
-**Testing at midnight on Wi-Fi from the far end of the flat.** If you want to know whether the service is good, test it at a normal viewing hour, in a normal spot. We cover why timing changes the result in [our guide to buffering during live sport](/blog/why-iptv-buffers-during-live-sport).
+**Testing at midnight on Wi-Fi from the far end of the flat.** If you want to know whether the service is good, test it at a normal viewing hour, in a normal spot. We cover why timing changes the result in [our guide to buffering during live sport](/en/blog/why-iptv-buffers-during-live-sport).
 
 If any of this stalls, say so in the chat. Setup help is part of what you are paying for, and we would much rather spend ten minutes getting you going than have you quietly decide the service is broken.
 
@@ -121,7 +121,7 @@ Worth stating plainly, because changing apps is the first thing everyone tries a
 - Everything worked for three weeks and stopped overnight.
 - The same problem follows you from one app to another.
 
-That last one is the giveaway. If you install a second player, set it up cleanly, and the fault is identical, the app has been eliminated. The problem is your connection, your network, or the service — and the way to find out which is [a proper diagnostic](/blog/why-iptv-buffers-during-live-sport), not another download.
+That last one is the giveaway. If you install a second player, set it up cleanly, and the fault is identical, the app has been eliminated. The problem is your connection, your network, or the service — and the way to find out which is [a proper diagnostic](/en/blog/why-iptv-buffers-during-live-sport), not another download.
 
 **Symptoms that genuinely are the app:**
 
@@ -144,7 +144,7 @@ The short version, by device:
 
 And one rule that outranks the table: **if a setup is working and everyone in the house understands it, do not change it.** The best player app is the one nobody has to ask you about.
 
-If you are still deciding whether the service is right for you at all, the [plans and prices page](/pricing) lays out what each subscription includes, and our [refund policy](/refund) explains what happens if we cannot make it work on your device.
+If you are still deciding whether the service is right for you at all, the [plans and prices page](/en/pricing) lays out what each subscription includes, and our [refund policy](/en/refund) explains what happens if we cannot make it work on your device.
 
 ## Frequently asked questions
 

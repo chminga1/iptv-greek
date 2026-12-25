@@ -1,9 +1,11 @@
 ---
-import { business } from '../data/business';
+import { getBusiness } from '../data/business';
+import { useLang } from '../i18n';
 import Icon from './Icon.astro';
 
 // Renders nothing until a guarantee is set in business.ts.
-const { guarantee } = business;
+const { lang } = useLang(Astro.url);
+const { guarantee } = getBusiness(lang);
 ---
 
 {

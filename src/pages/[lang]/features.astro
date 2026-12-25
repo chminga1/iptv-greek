@@ -1,12 +1,20 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import Icon from '../components/Icon.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import { business } from '../data/business';
-import { siteConfig } from '../data/siteConfig';
-import { channelCategories, comparisonRows, coreFeatures } from '../data/content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getBusiness } from '../../data/business';
+import { getSite } from '../../data/siteConfig';
+import { getContent } from '../../data/content';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang, link } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
+const business = getBusiness(lang);
+const { channelCategories, comparisonRows, coreFeatures } = getContent(lang);
 
 const { infrastructure, catalogue } = business;
 
@@ -35,7 +43,7 @@ const epgRows = [
     subtitle="A closer look at the picture quality, TV guide and content included in the service."
   >
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="/pricing" class="btn btn-sky btn-lg">See Plans <Icon name="arrow-right" class="size-4" /></a>
+      <a href={link('/pricing')} class="btn btn-sky btn-lg">See Plans <Icon name="arrow-right" class="size-4" /></a>
       <a href="#comparison" class="btn btn-ghost btn-lg">Compare with cable</a>
     </div>
   </PageHero>

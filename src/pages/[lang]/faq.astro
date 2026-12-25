@@ -1,12 +1,19 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Accordion from '../components/Accordion.astro';
-import Icon from '../components/Icon.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import { faqCategories } from '../data/faqs';
-import { business } from '../data/business';
-import { whatsappLink } from '../data/siteConfig';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Accordion from '../../components/Accordion.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getFaqs } from '../../data/faqs';
+import { getBusiness } from '../../data/business';
+import { whatsappLink } from '../../data/siteConfig';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang, link } = useLang(Astro.url);
+const business = getBusiness(lang);
+const { faqCategories } = getFaqs(lang);
 
 const total = faqCategories.reduce((n, c) => n + c.items.length, 0);
 ---
@@ -88,9 +95,9 @@ const total = faqCategories.reduce((n, c) => n + c.items.length, 0);
 
         <p class="text-slate/70">
           Looking for something else? See our{' '}
-          <a href="/pricing#faq" class="font-semibold text-navy underline underline-offset-4">billing answers</a>{' '}
+          <a href={`${link('/pricing')}#faq`} class="font-semibold text-navy underline underline-offset-4">billing answers</a>{' '}
           or our{' '}
-          <a href="/devices#faq" class="font-semibold text-navy underline underline-offset-4">device and app answers</a>.
+          <a href={`${link('/devices')}#faq`} class="font-semibold text-navy underline underline-offset-4">device and app answers</a>.
         </p>
 
         <div id="faq-empty" hidden class="card p-10 text-center">

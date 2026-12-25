@@ -1,11 +1,19 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import { business } from '../data/business';
-import { siteConfig, whatsappLink } from '../data/siteConfig';
-import { deviceGuides } from '../data/devices';
-import type { IconName } from '../data/icons';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { getBusiness } from '../../data/business';
+import { getSite, whatsappLink } from '../../data/siteConfig';
+import { getDeviceGuides } from '../../data/devices';
+import type { IconName } from '../../data/icons';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang, link } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
+const business = getBusiness(lang);
+const deviceGuides = getDeviceGuides(lang);
 
 const { contact, pricing, forms } = siteConfig;
 const { responseTime, supportHours } = business;
@@ -66,7 +74,7 @@ const highlights: { icon: IconName; title: string; text: string }[] = [
 /** Shown instead of the form while it is disabled. Every link does what it says. */
 const quickLinks: { label: string; text: string; icon: IconName; href: string }[] = [
   { label: 'Free trial', text: 'Request a trial on WhatsApp', icon: 'sparkles', href: whatsappLink(contact.trialMessage) },
-  { label: 'Place an order', text: 'Choose a plan, then order on WhatsApp', icon: 'credit-card', href: '/pricing' },
+  { label: 'Place an order', text: 'Choose a plan, then order on WhatsApp', icon: 'credit-card', href: link('/pricing') },
   { label: 'Support', text: 'Ask a question on WhatsApp', icon: 'headset', href: whatsappLink('Hi! I need some help, please.') },
 ];
 

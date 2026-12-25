@@ -1,12 +1,19 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import GuaranteeBanner from '../components/GuaranteeBanner.astro';
-import { siteConfig, planLengths } from '../data/siteConfig';
-import { business } from '../data/business';
-import type { IconName } from '../data/icons';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import GuaranteeBanner from '../../components/GuaranteeBanner.astro';
+import { getSite } from '../../data/siteConfig';
+import { getBusiness } from '../../data/business';
+import type { IconName } from '../../data/icons';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang } = useLang(Astro.url);
+const { siteConfig, planLengths } = getSite(lang);
+const business = getBusiness(lang);
 
 const { brand, devicePolicy } = siteConfig;
 const { liveChannels, vodTitles, catchUpDays, countries } = business.catalogue;

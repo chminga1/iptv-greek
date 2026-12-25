@@ -1,0 +1,80 @@
+---
+/**
+ * Language switcher.
+ *
+ * Keeps you on the same page: /en/pricing -> /gr/pricing. For a blog article
+ * it checks whether the same slug is published in the other language, and
+ * falls back to that language's blog index rather than linking to a 404.
+ *
+ * The choice is remembered in localStorage, which the root redirect reads.
+ */
+import Icon from './Icon.astro';
+import { languages, langs, localPath, otherLang, swapLang, useLang, type Lang } from '../i18n';
+import { hasTranslation } from '../utils/blog';
+
+interface Props {
+  /** Stacked list for the mobile drawer instead of the inline toggle. */
+  variant?: 'inline' | 'stacked';
+}
+
+const { variant = 'inline' } = Astro.props;
+const { lang, t } = useLang(Astro.url);
+
+/**
+ * Where each language should go from this page. Everything maps one-to-one
+ * except articles, which exist only once they are written in that language.
+ */
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const articleMatch = path.match(/^\/(en|gr)\/blog\/(.+)$/);
+
+async function targetFor(to: Lang): Promise<string> {
+  if (to === lang) return path;
+  if (!articleMatch) return swapLang(path, to);
+
+  const slug = articleMatch[2]!;
+  return (await hasTranslation(slug, to)) ? `/${to}/blog/${slug}` : localPath(to, '/blog');
+}
+
+const targets = Object.fromEntries(
+  await Promise.all(langs.map(async (l) => [l, await targetFor(l)]))
+) as Record<Lang, string>;
+
+const next = otherLang(lang);
+---
+
+{
+  variant === 'stacked' ? (
+    <ul class="grid grid-cols-2 gap-2" aria-label={t('Language', 'Γλώσσα')}>
+      {langs.map((l) => (
+        <li>
+          <a
+            href={targets[l]}
+            hreflang={languages[l].htmlLang}
+            lang={languages[l].htmlLang}
+            aria-current={l === lang ? 'true' : undefined}
+            class:list={[
+              'flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-display text-base font-semibold transition-colors',
+              l === lang ? 'bg-white text-navy shadow-card' : 'text-navy/70 hover:bg-white/70',
+            ]}
+          >
+            {languages[l].name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    /* One button that swaps to the other language: with two languages a
+       dropdown would be a menu of one. */
+    <a
+      href={targets[next]}
+      hreflang={languages[next].htmlLang}
+      lang={languages[next].htmlLang}
+      title={t(`Switch to ${languages[next].name}`, `Αλλαγή σε ${languages[next].name}`)}
+      class="inline-flex items-center gap-1.5 rounded-full border border-azure/20 bg-white/70 px-3 py-2 text-sm font-semibold text-navy backdrop-blur transition-colors hover:border-azure/40 hover:bg-white"
+    >
+      <Icon name="globe" class="size-4 text-azure-deep" />
+      <span class="sr-only">{t(`Switch to ${languages[next].name}`, `Αλλαγή σε ${languages[next].name}`)}</span>
+      <span aria-hidden="true">{languages[next].label}</span>
+    </a>
+  )
+}

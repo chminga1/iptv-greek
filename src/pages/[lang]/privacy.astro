@@ -1,7 +1,13 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import { siteConfig, whatsappLink } from '../data/siteConfig';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getSite, whatsappLink } from '../../data/siteConfig';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang, link } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
 
 const { brand, contact, forms } = siteConfig;
 /** The contact form only exists while an endpoint is configured. */
@@ -105,7 +111,7 @@ const updated = '21 December 2026';
         <p>
           Questions about privacy:
           <a href={whatsappLink('Hi! I have a question about your Privacy Policy.')} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>,
-          or use the <a href="/contact">contact page</a>.
+          or use the <a href={link('/contact')}>contact page</a>.
         </p>
       </article>
     </div>

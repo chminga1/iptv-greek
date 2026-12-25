@@ -48,7 +48,7 @@ Our pricing works differently, and the difference is structural rather than prom
 
 That last point is worth sitting with, because it inverts the usual relationship. A traditional provider's discount is funded by locking you in. Ours is funded by you choosing to commit, and you can simply not renew.
 
-You can see the current plans and what each one includes on the [pricing page](/pricing).
+You can see the current plans and what each one includes on the [pricing page](/en/pricing).
 
 ## The comparison that is fair, and the one that is not
 
@@ -89,7 +89,7 @@ Price comparisons treat both options as if they always work. Neither does, and w
 
 With a traditional provider, a fault usually means a phone queue, a reference number, and possibly an appointment window. With us, it means a message to the same chat you ordered in, usually answered by someone who can see your account and knows what you set up.
 
-And if we cannot fix it, you are not stuck paying for it. Our [refund policy](/refund) is specific: if your playlist stops working and we cannot get it running within seven days, you ask in the chat and we refund you. That is the whole condition — no form, no retention script, no "cancellation department".
+And if we cannot fix it, you are not stuck paying for it. Our [refund policy](/en/refund) is specific: if your playlist stops working and we cannot get it running within seven days, you ask in the chat and we refund you. That is the whole condition — no form, no retention script, no "cancellation department".
 
 A guarantee like that is also a cost comparison of sorts. It tells you how much of the risk the provider is willing to carry.
 
@@ -115,7 +115,7 @@ Do not cancel anything first. Subscribe to a short plan, set it up on one device
 
 A one-month plan exists precisely for this. It is the most expensive way to buy the service per month, and the cheapest way to find out whether it suits you.
 
-If you want to see how the setup looks on your particular hardware first, [the devices page](/devices) covers every common screen, and our guide to [choosing a player app](/blog/which-iptv-player-app-to-use) explains which app suits which device.
+If you want to see how the setup looks on your particular hardware first, [the devices page](/en/devices) covers every common screen, and our guide to [choosing a player app](/en/blog/which-iptv-player-app-to-use) explains which app suits which device.
 
 ## Frequently asked questions
 

@@ -1,11 +1,16 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import BlogCard from '../../components/BlogCard.astro';
-import CtaBanner from '../../components/CtaBanner.astro';
-import { getPublishedPosts } from '../../utils/blog';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import BlogCard from '../../../components/BlogCard.astro';
+import CtaBanner from '../../../components/CtaBanner.astro';
+import { getPublishedPosts } from '../../../utils/blog';
+import { langPaths, useLang } from '../../../i18n';
 
-const posts = await getPublishedPosts();
+export const getStaticPaths = langPaths;
+
+const { lang } = useLang(Astro.url);
+
+const posts = await getPublishedPosts(lang);
 ---
 
 <BaseLayout

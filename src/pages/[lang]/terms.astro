@@ -1,8 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import { siteConfig, planLengths, whatsappLink } from '../data/siteConfig';
-import { business } from '../data/business';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getSite, whatsappLink } from '../../data/siteConfig';
+import { getBusiness } from '../../data/business';
+import { langPaths, useLang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const { lang, link } = useLang(Astro.url);
+const { siteConfig, planLengths } = getSite(lang);
+const business = getBusiness(lang);
 
 const { brand, devicePolicy } = siteConfig;
 const { guarantee } = business;
@@ -64,7 +71,7 @@ const updated = '21 December 2026';
           guarantee && (
             <p>
               <strong>{guarantee.title}.</strong> {guarantee.text} The full conditions, and what we need from you, are
-              on the <a href="/refund">refund policy page</a>.
+              on the <a href={link('/refund')}>refund policy page</a>.
             </p>
           )
         }
@@ -118,7 +125,7 @@ const updated = '21 December 2026';
         <p>
           Questions about these terms go to the same place as everything else:
           <a href={whatsappLink('Hi! I have a question about your Terms of Service.')} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>,
-          or use the <a href="/contact">contact page</a>.
+          or use the <a href={link('/contact')}>contact page</a>.
         </p>
       </article>
     </div>

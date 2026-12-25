@@ -1,8 +1,12 @@
 ---
-import { siteConfig, isNavGroup, type NavItem } from '../data/siteConfig';
+import { getSite, isNavGroup, type NavItem } from '../data/siteConfig';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { useLang } from '../i18n';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 
+const { lang, t } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
 const { nav, navCtas } = siteConfig;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -19,7 +23,7 @@ function groupIsActive(item: NavItem): boolean {
 
 <header id="site-header" class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300">
   <div class="absolute inset-0 -z-10 bg-ice/75 backdrop-blur-xl backdrop-saturate-150"></div>
-  <nav class="container-page flex h-[72px] items-center justify-between gap-6" aria-label="Main">
+  <nav class="container-page flex h-[72px] items-center justify-between gap-6" aria-label={t('Main', 'Κύριο μενού')}>
     <Logo />
 
     <ul class="hidden items-center gap-1 lg:flex">
@@ -82,6 +86,7 @@ function groupIsActive(item: NavItem): boolean {
     </ul>
 
     <div class="hidden items-center gap-2.5 lg:flex">
+      <LanguageSwitcher />
       <a href={navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost neon">{navCtas.trial.label}</a>
       <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-sky">
         {navCtas.primary.label}
@@ -95,14 +100,14 @@ function groupIsActive(item: NavItem): boolean {
       class="inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy lg:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
-      aria-label="Open menu"
+      aria-label={t('Open menu', 'Άνοιγμα μενού')}
     >
       <Icon name="menu" class="size-5" />
     </button>
   </nav>
 
   <!-- Mobile drawer -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+  <div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden" role="dialog" aria-modal="true" aria-label={t('Menu', 'Μενού')}>
     <div data-menu-close class="absolute inset-0 bg-navy-deep/40 opacity-0 backdrop-blur-sm transition-opacity duration-300" data-menu-backdrop></div>
     <div
       data-menu-panel
@@ -114,7 +119,7 @@ function groupIsActive(item: NavItem): boolean {
           type="button"
           data-menu-close
           class="inline-flex size-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy"
-          aria-label="Close menu"
+          aria-label={t('Close menu', 'Κλείσιμο μενού')}
         >
           <Icon name="x" class="size-5" />
         </button>
@@ -162,6 +167,8 @@ function groupIsActive(item: NavItem): boolean {
         }
       </ul>
       <div class="grid gap-3 border-t border-navy/10 p-5">
+        <p class="text-xs font-semibold tracking-[0.14em] text-slate/55 uppercase">{t('Language', 'Γλώσσα')}</p>
+        <LanguageSwitcher variant="stacked" />
         <a href={navCtas.trial.href} target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg neon">{navCtas.trial.label}</a>
         <a href={navCtas.primary.href} target="_blank" rel="noopener noreferrer" class="btn btn-sky btn-lg">{navCtas.primary.label}</a>
       </div>

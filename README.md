@@ -27,7 +27,7 @@ npm run preview
 | Features, channel categories, cable comparison | `src/data/content.ts` |
 | Optional photography behind a section band (empty = vector fallback, no request) | `src/data/content.ts` → `bandImages` |
 | Blog articles (Markdown) | `src/content/blog/*.md` |
-| Favicon / social image | `public/favicon.svg`, `public/og-image.png` (1200×630) |
+| Favicon / social image | `public/favicon.png` (180×180), `public/og-image.png` (1200×630) |
 
 Pricing savings (`Save 56%`) and per-month prices are calculated automatically from `price` and `months`.
 
@@ -50,7 +50,7 @@ The form pre-fills from `?plan=<plan-id>` and `?trial=1`.
 - [ ] Contact form: connect an endpoint and send a real test, or keep the WhatsApp links
 - [ ] Terms, Privacy, Refund and About pages exist and are linked. Have a lawyer check Terms and Privacy for your jurisdiction: neither names a legal entity, a governing law or a liability position
 - [ ] Articles in `content/blog`: sample content, so rewrite them for the project
-- [ ] `astro.config.mjs`: real domain. `public/og-image.png`: new image (its text is part of the picture)
+- [x] `astro.config.mjs`: real domain (https://mygreekiptv.com). `public/og-image.png`: azure branding
 
 ### Blog posts
 

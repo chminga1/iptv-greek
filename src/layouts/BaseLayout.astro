@@ -2,7 +2,9 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
-import { siteConfig } from '../data/siteConfig';
+import { getSite } from '../data/siteConfig';
+import { defaultLang, languages, langs, swapLang, useLang } from '../i18n';
+import type { Lang } from '../i18n';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppWidget from '../components/WhatsAppWidget.astro';
@@ -14,10 +16,17 @@ interface Props {
   /** Root-relative or absolute URL of the social sharing image. */
   image?: string;
   type?: 'website' | 'article';
+  /** Per-language paths, when they are not a simple language swap. */
+  alternates?: Partial<Record<Lang, string>>;
   /** ISO date for article pages. */
   publishedTime?: string;
   noindex?: boolean;
+  /** Set on error pages so no canonical or hreflang is emitted. */
+  standalone?: boolean;
 }
+
+const { lang } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
 
 const {
   title,
@@ -26,17 +35,33 @@ const {
   type = 'website',
   publishedTime,
   noindex = false,
+  /** Error pages: no canonical, no hreflang, nothing to index. */
+  standalone = false,
+  /**
+   * Paths of this page in each language. Pages map one-to-one, so the default
+   * swaps the language segment; a blog article passes its own map, because a
+   * translation only exists once it has been written.
+   */
+  alternates,
 } = Astro.props;
 
 const { brand, seo } = siteConfig;
 const fullTitle = title ? seo.titleTemplate.replace('%s', title) : seo.defaultTitle;
 const site = Astro.site ?? new URL(Astro.url.origin);
-const canonical = new URL(Astro.url.pathname, site).href;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site).href;
 const imageUrl = new URL(image, site).href;
+
+/** Reciprocal hreflang: every language points at every other, including itself. */
+const hreflangs = langs.map((l) => ({
+  code: languages[l].htmlLang,
+  href: new URL(alternates?.[l] ?? swapLang(path, l), site).href,
+}));
+const xDefault = new URL(alternates?.[defaultLang] ?? swapLang(path, defaultLang), site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={languages[lang].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,7 +72,9 @@ const imageUrl = new URL(image, site).href;
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!standalone && <link rel="canonical" href={canonical} />}
+    {!standalone && hreflangs.map((alt) => <link rel="alternate" hreflang={alt.code} href={alt.href} />)}
+    {!standalone && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- OpenGraph -->
@@ -59,7 +86,7 @@ const imageUrl = new URL(image, site).href;
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content={seo.locale} />
+    <meta property="og:locale" content={languages[lang].ogLocale} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 
     <!-- Twitter -->

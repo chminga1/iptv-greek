@@ -1,5 +1,6 @@
 ---
-import { siteConfig, whatsappLink } from '../data/siteConfig';
+import { getSite, whatsappLink } from '../data/siteConfig';
+import { useLang } from '../i18n';
 import Icon from './Icon.astro';
 import PricingCard from './PricingCard.astro';
 import GuaranteeBanner from './GuaranteeBanner.astro';
@@ -9,6 +10,8 @@ interface Props {
 }
 
 const { showGuarantee = true } = Astro.props;
+const { lang, t } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
 const { devicePolicy } = siteConfig;
 ---
 
@@ -32,7 +35,7 @@ const { devicePolicy } = siteConfig;
     rel="noopener noreferrer"
     class="btn btn-azure shrink-0"
   >
-    <Icon name="whatsapp" class="size-4" /> Text us on WhatsApp
+    <Icon name="whatsapp" class="size-4" /> {t('Text us on WhatsApp', 'Στείλτε μας μήνυμα')}
   </a>
 </div>
 {showGuarantee && <GuaranteeBanner />}

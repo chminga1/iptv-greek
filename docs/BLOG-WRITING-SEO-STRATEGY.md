@@ -3,22 +3,21 @@
 The mandatory standard for every blog article on this site. It replaces every earlier way of writing articles.
 
 **Trigger:** the owner provides one main keyword.
-**Result:** after the owner approves a report, one complete article, ready to publish.
+**Result:** after the owner approves a report, two complete articles — English for `/en/blog/` and Greek for `/gr/blog/` — covering the same topic.
 
 | Part | Contains | Changes when |
 | --- | --- | --- |
 | Workflow | The five steps, in order | The owner decides |
 | Part A | Permanent writing rules | The owner decides |
-| Part B | Project conventions: routes, file format, clusters, existing content | The code or content changes (last checked 21 December 2026) |
+| Part B | Project conventions: routes, file format, clusters, existing content | The code or content changes (last checked 23 December 2026) |
 | Part C | Technical limits, and how to work within them | The code changes |
 | Appendix | How the pillar and cluster wiring works in the code | The code changes |
 
 If Part B no longer matches the code, follow the code and tell the owner.
 
-> **Origin.** This strategy was ported from the sibling project `greek-iptv`, which publishes the
-> same content in English and Greek. **This site is single-language**, so the two-version workflow
-> has been collapsed into one article. Everything else is unchanged. If Greek is ever added here,
-> restore the dual-version rules from that project before writing anything new.
+> **This site is bilingual.** Every page exists at `/en/...` and `/gr/...`. One approved
+> keyword produces **two articles**, English and Greek, sharing one slug. The Greek version
+> is written for Greek readers and Greek search demand — adapted, not machine-translated.
 
 ---
 
@@ -64,12 +63,15 @@ Check the article against the final checklist. If article files were added or ch
 
 # Part A: Permanent writing rules
 
-## A1. One complete article
+## A1. Two complete versions
 
-- Every approved keyword produces one complete article.
-- **3,000 to 4,500 words**, counting the article text only, not the front matter, metadata or image prompts.
+- Every approved keyword produces one English article **and** one Greek article.
+- Both cover the same topic and search intent, with equivalent structure, depth and information.
+- **3,000 to 4,500 words each**, counted separately: article text only, not front matter or metadata.
 - Never add filler or repetition to reach the length.
-- Write naturally for the reader. Headings, FAQs and metadata are written, not assembled from a template.
+- The Greek version is adapted, never a mechanical translation: titles, headings, examples and
+  FAQs are optimised separately for Greek readers.
+- Never change the topic when producing the second language.
 
 ## A2. Search intent and cluster
 
@@ -144,6 +146,8 @@ Avoid repetitive headings, and sections that explain the same thing in different
 
 **The first of the three is the cover**: it goes in the `cover` front-matter field, not in the body, and the site shows it on the article card and at the top of the article. The other two sit in the body at their placements.
 
+**Both languages share the same three image files**, at the same placements. Only `coverAlt` and the Markdown alt text change with the language, so avoid readable text inside the picture.
+
 Each of the 3 suggestions contains:
 
 1. One detailed, ready-to-use image-generation prompt.
@@ -185,19 +189,23 @@ These describe how the website works. Follow them as they are: writing an articl
 
 ## B1. Routes
 
-| | Path |
-| --- | --- |
-| Article file | `src/content/blog/<slug>.md` |
-| Article URL | `/blog/<slug>` |
-| Blog index | `/blog` |
+| | English | Greek |
+| --- | --- | --- |
+| URL prefix | `/en/` | `/gr/` |
+| Language code for Google | `en` | `el` |
+| Article file | `src/content/blog/en/<slug>.md` | `src/content/blog/gr/<slug>.md` |
+| Article URL | `/en/blog/<slug>` | `/gr/blog/<slug>` |
 
-There is no language prefix: this site is single-language (`locale: 'en_US'` in `src/data/siteConfig.ts`).
+**Both versions share one file name**, which is how the language switcher pairs them. The URL
+segment is `gr`; the hreflang code is `el` (`gr` is the country). Languages are defined in
+`src/i18n.ts`.
 
-Pages that can be linked: `/`, `/features`, `/pricing`, `/devices`, `/faq`, `/contact`, `/blog`.
-Device tabs have direct links: `/devices#smart-tv`, `#fire-stick`, `#mobile`, `#computer`, `#mag-apple-tv`.
+Linkable pages, in both languages: `/`, `/features`, `/pricing`, `/devices`, `/faq`,
+`/contact`, `/blog`, `/about`, `/terms`, `/refund`, `/privacy`.
+Device tabs: `/devices#smart-tv`, `#fire-stick`, `#mobile`, `#computer`, `#mag-apple-tv`.
 FAQ anchors: `/pricing#faq`, `/devices#faq`.
 
-Terms of Service and Privacy Policy **do not exist yet** — their footer links are empty. Never link to them.
+Every page listed above exists in both languages. Never link to a path without its language prefix: `/pricing` is a dead URL, `/en/pricing` and `/gr/pricing` are real.
 
 ## B2. Article file format
 
@@ -210,8 +218,8 @@ description: 'Meta description'
 pubDate: 2026-12-20
 updatedDate: 2026-12-22    # optional
 cluster: 'devices-setup'   # id from B3
-cover: '/images/blog/my-picture.webp'   # first of the 3 images (A9)
-coverAlt: 'What the cover shows'        # required whenever cover is set
+cover: '/images/blog/my-picture.webp'   # first of the 3 images (A9); same file in both languages
+coverAlt: 'What the cover shows'        # in THIS file's language; required whenever cover is set
 author: 'IPTV Greek Team'  # optional; this is already the default
 featured: false            # optional
 draft: false               # optional; true keeps the article off the site
@@ -255,26 +263,29 @@ Main pages already own these searches, so articles must target something more sp
 
 ## B4. Internal link format
 
-- Plain root-relative paths: `[plans and prices](/pricing)`, `[setup guides](/devices)`.
-- Link to the home page as `/`.
-- Link to an article only if it exists and is not a draft.
+- **Always write the language in the path.** English articles link only to `/en/...`;
+  Greek articles link only to `/gr/...`.
+- `[plans and prices](/en/pricing)` · `[πακέτα και τιμές](/gr/pricing)`.
+- Link to the home page as `/en/` or `/gr/`, never `/`.
+- Markdown links are **not** converted between languages. A wrong prefix stays wrong and will 404.
+- Link to an article only if it exists in that language and is not a draft.
 
 ## B5. Content that already exists
 
-Always check the folder for newer articles. On 20 December 2026, the three articles below exist.
+Always check both folders for newer articles. On 23 December 2026 the three articles below exist **in both languages**, sharing one slug each.
 
-These replaced the original sample articles on 21 December 2026, which now live only in the sibling `greek-iptv` project. They are below the 3,000-word floor in A1 — treat their research, structure and FAQs as the standard, but not their length. Check them for overlap, and do not rewrite or delete them unless the owner asks.
+They are below the 3,000-word floor in A1 — treat their research, structure and FAQs as the standard, but not their length. The Greek versions were produced as structural translations of the English, so they target the same angles rather than independent Greek keyword research; a future pass may re-optimise them. Check them for overlap, and do not rewrite or delete them unless the owner asks.
 
-| Slug | Cluster | Words | Already covers |
+| Slug (same file in `en/` and `gr/`) | Cluster | Words (EN/GR) | Already covers |
 | --- | --- | --- | --- |
-| `which-iptv-player-app-to-use` | `devices-setup` | 2,300 | What a player app does, device-by-device choice, TiviMate, Smarters, IBO Player, VLC, EPG handling, paid vs free tiers, setup mistakes, when the app is not the cause |
-| `iptv-vs-cable-cost` | `choosing-buying` | 1,800 | Reading your own bill, equipment and add-on costs, cost per channel watched, fair vs unfair comparisons, where traditional TV wins, what switching involves |
-| `why-iptv-buffers-during-live-sport` | `quality-troubleshooting` | 2,100 | Why live sport is hardest, what the timing of a fault tells you, Wi-Fi vs wired, speed testing properly, ISP peak management, what to send support |
+| `which-iptv-player-app-to-use` | `devices-setup` | 2,328 / 2,254 | What a player app does, device-by-device choice, TiviMate, Smarters, IBO Player, VLC, EPG handling, paid vs free tiers, setup mistakes, when the app is not the cause |
+| `iptv-vs-cable-cost` | `choosing-buying` | 1,830 / 1,757 | Reading your own bill, equipment and add-on costs, cost per channel watched, fair vs unfair comparisons, where traditional TV wins, what switching involves |
+| `why-iptv-buffers-during-live-sport` | `quality-troubleshooting` | 2,065 / 2,031 | Why live sport is hardest, what the timing of a fault tells you, Wi-Fi vs wired, speed testing properly, ISP peak management, what to send support |
 
 The 21 existing FAQ questions are in `src/data/faqs.ts`. Do not repeat any of them:
 
 - **Home** (`pillarFaqs.home`): receiving login details, trying before paying, what is needed to start, 4K content.
-- **Pricing** (`pillarFaqs.pricing`): plan length, payment, money-back guarantee (hidden until confirmed), automatic renewal, upgrades and extra devices.
+- **Pricing** (`pillarFaqs.pricing`): plan length, payment, money-back guarantee (confirmed: 7-day refund), automatic renewal, upgrades and extra devices.
 - **Devices** (`pillarFaqs.devices`): supported devices, recommended player app, watching on several devices, setup help.
 - **FAQ page** (`faqCategories`): contacting support, reporting a problem, "invalid login", Xtream Codes or M3U, empty TV guide, internet speed, buffering, VPN.
 
@@ -284,7 +295,7 @@ Check the FAQ section of every published article too.
 
 - Take plans and prices from `src/data/siteConfig.ts`, and other business facts from `src/data/business.ts`. Never use a figure from memory.
 - An empty value (`null` or `[]`) means **not confirmed**. Do not state it in an article. Currently empty: trial length, delivery time and channel, payment methods, renewal policy, plan change policy, guarantee, support hours, response time and server facts.
-- The catalogue numbers (22,000+ channels, 45,000+ titles, 7 days of catch-up, 90+ countries) are marked as sample data in `business.ts`. Do not use them until the owner confirms them.
+- The catalogue numbers in `business.ts` are **confirmed**: 45,000+ live channels, 75,000+ movies and series, 7 days of catch-up, 90+ countries. Use these exact figures; never a number from memory.
 - Do not claim that the service carries a named channel, competition or broadcasting right unless the owner has confirmed it.
 
 ---
@@ -339,7 +350,7 @@ Audited against the code on 21 December 2026. Nothing here needs to be configure
 - [ ] One of the three existing clusters fits the search intent
 - [ ] No overlap with an existing article, page or FAQ
 
-**The article**
+**Each version**
 
 - [ ] 3,000 to 4,500 words, without filler
 - [ ] Main keyword in the title and introduction, natural everywhere else
@@ -351,3 +362,10 @@ Audited against the code on 21 December 2026. Nothing here needs to be configure
 - [ ] All 8 metadata items delivered
 - [ ] Exactly 3 image suggestions, each with one prompt, one filename, ALT text and one placement
 - [ ] `npm run build` passes
+
+**Both versions together**
+
+- [ ] Same file name, same cluster, same three images at the same placements
+- [ ] Same topic and search intent; equivalent depth
+- [ ] Greek reads as original Greek, not as a translation
+- [ ] English links use `/en/`, Greek links use `/gr/`, and every linked page exists

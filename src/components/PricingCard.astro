@@ -1,5 +1,6 @@
 ---
-import { formatPrice, perMonth, planOrderLink, savingsPercent, siteConfig, type Plan } from '../data/siteConfig';
+import { formatPrice, getSite, perMonth, savingsPercent, type Plan } from '../data/siteConfig';
+import { useLang } from '../i18n';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -7,10 +8,19 @@ interface Props {
 }
 
 const { plan } = Astro.props;
+const { lang, t } = useLang(Astro.url);
+const { siteConfig, planOrderLink } = getSite(lang);
+
 const savings = savingsPercent(plan);
 const dark = plan.highlighted;
 const { devicePolicy } = siteConfig;
-const features = [`Up to ${devicePolicy.devices} devices · 1 watching at a time`, ...plan.features];
+const features = [
+  t(
+    `Up to ${devicePolicy.devices} devices · 1 watching at a time`,
+    `Έως ${devicePolicy.devices} συσκευές · 1 προβολή κάθε φορά`
+  ),
+  ...plan.features,
+];
 const waLink = planOrderLink(plan);
 ---
 
@@ -48,7 +58,7 @@ const waLink = planOrderLink(plan);
             dark ? 'bg-sky-pale/15 text-sky-pale' : 'bg-azure-soft text-azure-ink',
           ]}
         >
-          Save {savings}%
+          {t('Save', 'Κερδίζετε')} {savings}%
         </span>
       )
     }
@@ -62,10 +72,15 @@ const waLink = planOrderLink(plan);
   <p class:list={['mt-2 text-sm', dark ? 'text-white/70' : 'text-slate/60']}>
     {
       plan.months === 1 ? (
-        '1 month of access'
+        t('1 month of access', '1 μήνας πρόσβασης')
       ) : (
         <>
-          Just <strong class:list={dark ? 'text-sky' : 'text-navy'}>{formatPrice(perMonth(plan))}/mo</strong> · {plan.months} months of access
+          {t('Just', 'Μόνο')}{' '}
+          <strong class:list={dark ? 'text-sky' : 'text-navy'}>
+            {formatPrice(perMonth(plan))}
+            {t('/mo', '/μήνα')}
+          </strong>{' '}
+          · {plan.months} {t('months of access', 'μήνες πρόσβασης')}
         </>
       )
     }
@@ -105,7 +120,7 @@ const waLink = planOrderLink(plan);
         dark ? 'text-sky-pale hover:text-white' : 'text-slate/60 hover:text-navy',
       ]}
     >
-      <Icon name="whatsapp" class="size-4" /> Order via WhatsApp
+      <Icon name="whatsapp" class="size-4" /> {t('Order via WhatsApp', 'Παραγγελία μέσω WhatsApp')}
     </a>
   </div>
 </article>

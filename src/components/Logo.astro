@@ -1,5 +1,6 @@
 ---
-import { siteConfig } from '../data/siteConfig';
+import { getSite } from '../data/siteConfig';
+import { useLang } from '../i18n';
 
 interface Props {
   /** Use the light variant on dark backgrounds. */
@@ -7,13 +8,14 @@ interface Props {
 }
 
 const { light = false } = Astro.props;
-const { brand } = siteConfig;
+const { lang, link } = useLang(Astro.url);
+const { brand } = getSite(lang).siteConfig;
 
 /** The mark image, when one is configured. Otherwise the initial is drawn. */
 const markSrc = brand.logoMarkSrc?.trim();
 ---
 
-<a href="/" class="group inline-flex items-center gap-2.5" aria-label={`${brand.name} — home`}>
+<a href={link('/')} class="group inline-flex items-center gap-2.5" aria-label={`${brand.name} — home`}>
   {
     markSrc ? (
       /* alt is empty on purpose: the link already carries the brand name. */

@@ -66,7 +66,7 @@ Then compare that result against a test run at a quiet hour — mid-morning, per
 - **Much slower during the match:** something is congested. Either your home network, or your ISP's.
 - **Slow at all times:** this is a connection problem first. Fix that before blaming anything else.
 
-Bandwidth is not the only thing that matters, either. A connection can show a high speed and still deliver an unstable stream if it suffers from jitter — variation in how consistently packets arrive. A steady modest connection beats an erratic fast one for live television every time. [Our FAQ covers the speeds involved](/faq).
+Bandwidth is not the only thing that matters, either. A connection can show a high speed and still deliver an unstable stream if it suffers from jitter — variation in how consistently packets arrive. A steady modest connection beats an erratic fast one for live television every time. [Our FAQ covers the speeds involved](/en/faq).
 
 ## Step three: narrow it down with two tests
 
@@ -92,7 +92,7 @@ Here is the honest division of responsibility.
 
 **What is not ours to fix:** your Wi-Fi, your router's position, your ISP's peak-hour behaviour, your device's age, or a network with eleven things on it. We will help you diagnose any of these, and we will tell you plainly when the evidence points at your end rather than ours.
 
-**And what happens when it is ours and we cannot fix it:** our [refund policy](/refund) covers exactly that. If your playlist stops working and we cannot get it running within seven days, you ask in the chat and we refund you. That is the whole condition. It also explains why we would much rather spend an evening diagnosing a problem with you than lose the subscription — fixing it is better for both of us.
+**And what happens when it is ours and we cannot fix it:** our [refund policy](/en/refund) covers exactly that. If your playlist stops working and we cannot get it running within seven days, you ask in the chat and we refund you. That is the whole condition. It also explains why we would much rather spend an evening diagnosing a problem with you than lose the subscription — fixing it is better for both of us.
 
 ## What to send us, so we can actually help
 
@@ -112,7 +112,7 @@ Live sport breaks first because it is the hardest thing you ask of the service a
 
 By that point you will know whether to adjust your router, call your ISP, or message us — and if it is us, you know what happens next.
 
-For more on getting the most from your setup, [our devices guide](/devices) covers every common screen, and [choosing the right player app](/blog/which-iptv-player-app-to-use) explains what the app does and does not affect.
+For more on getting the most from your setup, [our devices guide](/en/devices) covers every common screen, and [choosing the right player app](/en/blog/which-iptv-player-app-to-use) explains what the app does and does not affect.
 
 ## Frequently asked questions
 

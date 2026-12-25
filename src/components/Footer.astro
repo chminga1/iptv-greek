@@ -1,12 +1,15 @@
 ---
-import { siteConfig, whatsappLink } from '../data/siteConfig';
-import { business } from '../data/business';
+import { getSite, whatsappLink } from '../data/siteConfig';
+import { getBusiness } from '../data/business';
+import { useLang } from '../i18n';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import SectionSeam from './SectionSeam.astro';
 
+const { lang, t } = useLang(Astro.url);
+const { siteConfig } = getSite(lang);
 const { brand, contact, footer } = siteConfig;
-const { paymentMethods, supportHours, responseTime } = business;
+const { paymentMethods, supportHours, responseTime } = getBusiness(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -19,7 +22,7 @@ const year = new Date().getFullYear();
         <Logo light />
         <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">{brand.description}</p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="btn btn-light">
+          <a href={whatsappLink(contact.whatsappMessage)} target="_blank" rel="noopener noreferrer" class="btn btn-light">
             <Icon name="whatsapp" class="size-4 text-sky-pale" /> WhatsApp
           </a>
           {
@@ -57,7 +60,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="lg:col-span-3">
-        <h3 class="font-display text-sm font-semibold tracking-wide text-sky-pale uppercase">Support</h3>
+        <h3 class="font-display text-sm font-semibold tracking-wide text-sky-pale uppercase">{t('Support', 'Υποστήριξη')}</h3>
         <ul class="mt-4 space-y-3 text-sm">
           {
             contact.email && (
@@ -69,7 +72,7 @@ const year = new Date().getFullYear();
           }
           <li class="flex items-center gap-2.5">
             <Icon name="whatsapp" class="size-4 text-sky-pale" />
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" class="hover:text-white">{contact.whatsappDisplay}</a>
+            <a href={whatsappLink(contact.whatsappMessage)} target="_blank" rel="noopener noreferrer" class="hover:text-white">{contact.whatsappDisplay}</a>
           </li>
           {
             supportHours && (
@@ -79,7 +82,7 @@ const year = new Date().getFullYear();
               </li>
             )
           }
-          {responseTime && <li class="text-xs text-white/60">Average reply time: {responseTime}</li>}
+          {responseTime && <li class="text-xs text-white/60">{t('Average reply time:', 'Μέσος χρόνος απάντησης:')} {responseTime}</li>}
         </ul>
       </div>
     </div>
@@ -87,7 +90,7 @@ const year = new Date().getFullYear();
     <div class="mt-14 border-t border-white/10 pt-8">
       {
         paymentMethods.length > 0 && (
-          <ul class="mb-6 flex flex-wrap gap-2" aria-label="Accepted payment methods">
+          <ul class="mb-6 flex flex-wrap gap-2" aria-label={t('Accepted payment methods', 'Αποδεκτοί τρόποι πληρωμής')}>
             {paymentMethods.map((m) => (
               <li class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-white/70">{m}</li>
             ))}
@@ -95,7 +98,7 @@ const year = new Date().getFullYear();
         )
       }
       <div class="flex flex-col gap-3 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
-        <p>&copy; {year} {brand.name}. All rights reserved.</p>
+        <p>&copy; {year} {brand.name}. {t('All rights reserved.', 'Με επιφύλαξη παντός δικαιώματος.')}</p>
         <p class="max-w-2xl md:text-right">{footer.disclaimer}</p>
       </div>
     </div>

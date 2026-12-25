@@ -1,46 +1,92 @@
 ---
+/**
+ * One static 404 serves every missing URL in both languages, so it cannot be
+ * rendered in "the" language at build time. It is written in both, and a small
+ * script hides the half that does not match the requested path and points the
+ * links at the right language.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { siteConfig } from '../data/siteConfig';
+import { getSite, isNavGroup } from '../data/siteConfig';
+import { langs, localPath } from '../i18n';
+
+/** Flat link list per language: a group has no page of its own. */
+const navFor = (lang: (typeof langs)[number]) =>
+  getSite(lang).siteConfig.nav.filter((item) => !isNavGroup(item));
+
+const copy = {
+  en: {
+    title: 'Lost the signal',
+    body: "The page you're looking for has moved or no longer exists. Let's get you back on air.",
+    requested: 'Requested:',
+    home: 'Back home',
+    contact: 'Contact support',
+    popular: 'Popular pages',
+  },
+  gr: {
+    title: 'Χάθηκε το σήμα',
+    body: 'Η σελίδα που ψάχνετε μετακινήθηκε ή δεν υπάρχει πλέον. Ας σας επιστρέψουμε στον αέρα.',
+    requested: 'Ζητήθηκε:',
+    home: 'Στην αρχική',
+    contact: 'Επικοινωνία',
+    popular: 'Δημοφιλείς σελίδες',
+  },
+} as const;
 ---
 
-<BaseLayout title="Page not found" description="The page you were looking for could not be found." noindex>
+<BaseLayout title="Page not found · Η σελίδα δεν βρέθηκε" description="The page you were looking for could not be found." noindex standalone>
   <section class="container-page flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
     <p class="font-display text-8xl font-extrabold text-navy/15">404</p>
-    <h1 class="mt-4 text-4xl font-bold">Lost the signal</h1>
-    <p class="mt-3 max-w-md text-lg text-slate/70">
-      The page you're looking for has moved or no longer exists. Let's get you back on air.
-    </p>
-    <p class="mt-5 rounded-full bg-navy/5 px-4 py-2 font-mono text-sm text-slate/70">
-      Requested: <span id="missing-path" class="font-semibold text-navy"></span>
-    </p>
 
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/" class="btn btn-azure btn-lg"><Icon name="arrow-left" class="size-4" /> Back home</a>
-      <a href="/contact" class="btn btn-ghost btn-lg">Contact support</a>
-    </div>
+    {
+      langs.map((lang) => (
+        <div data-404-lang={lang} hidden={lang !== 'en'} class="contents">
+          <h1 class="mt-4 text-4xl font-bold">{copy[lang].title}</h1>
+          <p class="mt-3 max-w-md text-lg text-slate/70">{copy[lang].body}</p>
+          <p class="mt-5 rounded-full bg-navy/5 px-4 py-2 font-mono text-sm text-slate/70">
+            {copy[lang].requested} <span data-missing-path class="font-semibold text-navy" />
+          </p>
 
-    <nav aria-label="Popular pages" class="mt-12">
-      <p class="text-xs font-bold tracking-wider text-slate/50 uppercase">Popular pages</p>
-      <ul class="mt-4 flex flex-wrap justify-center gap-2">
-        {
-          siteConfig.nav.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="inline-flex rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-navy/30"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={localPath(lang, '/')} class="btn btn-azure btn-lg">
+              <Icon name="arrow-left" class="size-4" /> {copy[lang].home}
+            </a>
+            <a href={localPath(lang, '/contact')} class="btn btn-ghost btn-lg">
+              {copy[lang].contact}
+            </a>
+          </div>
+
+          <nav aria-label={copy[lang].popular} class="mt-12">
+            <p class="text-xs font-bold tracking-wider text-slate/50 uppercase">{copy[lang].popular}</p>
+            <ul class="mt-4 flex flex-wrap justify-center gap-2">
+              {navFor(lang).map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="inline-flex rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-navy/30"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      ))
+    }
   </section>
 </BaseLayout>
 
 <script>
-  const el = document.getElementById('missing-path');
-  if (el) el.textContent = window.location.pathname;
+  const lang = window.location.pathname.startsWith('/gr/') ? 'gr' : 'en';
+
+  document.querySelectorAll<HTMLElement>('[data-404-lang]').forEach((block) => {
+    block.hidden = block.dataset['404Lang'] !== lang;
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-missing-path]').forEach((el) => {
+    el.textContent = window.location.pathname;
+  });
+
+  document.documentElement.lang = lang === 'gr' ? 'el' : 'en';
 </script>

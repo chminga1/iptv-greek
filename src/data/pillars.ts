@@ -17,30 +17,46 @@
  * ============================================================================
  */
 
+import type { Lang } from '../i18n';
+
+interface ArticleLink {
+  text: string;
+  label: string;
+}
+
 interface Pillar {
-  /** URL of the pillar page. */
+  /** Path of the pillar page, without the language. */
   path: string;
   /** Internal note: what this page covers, and what it leaves to the others. */
   topic: string;
   /** Public link to this page, shown at the end of its supporting articles. */
-  articleLink: { text: string; label: string };
+  articleLink: Record<Lang, ArticleLink>;
 }
 
 export const pillars = {
   home: {
     path: '/',
     topic: 'The service as a whole: what it is, what is included, quality and activation.',
-    articleLink: { text: 'Want to know what the service includes?', label: 'See the full overview' },
+    articleLink: {
+      en: { text: 'Want to know what the service includes?', label: 'See the full overview' },
+      gr: { text: 'Θέλετε να μάθετε τι περιλαμβάνει η υπηρεσία;', label: 'Δείτε την πλήρη παρουσίαση' },
+    },
   },
   pricing: {
     path: '/pricing',
     topic: 'Plans, prices, payment, renewals and refunds.',
-    articleLink: { text: 'Ready to compare your options?', label: 'See all plans and prices' },
+    articleLink: {
+      en: { text: 'Ready to compare your options?', label: 'See all plans and prices' },
+      gr: { text: 'Έτοιμοι να συγκρίνετε τις επιλογές σας;', label: 'Δείτε όλα τα πακέτα και τις τιμές' },
+    },
   },
   devices: {
     path: '/devices',
     topic: 'Supported devices, player apps and installation.',
-    articleLink: { text: 'Looking for the right app for your device?', label: 'See supported devices and apps' },
+    articleLink: {
+      en: { text: 'Looking for the right app for your device?', label: 'See supported devices and apps' },
+      gr: { text: 'Ψάχνετε τη σωστή εφαρμογή για τη συσκευή σας;', label: 'Δείτε συσκευές και εφαρμογές' },
+    },
   },
 } satisfies Record<string, Pillar>;
 
@@ -75,4 +91,9 @@ export const clusterIds = Object.keys(clusters) as [ClusterId, ...ClusterId[]];
 /** The pillar page that a cluster supports. */
 export function pillarOf(cluster: ClusterId): Pillar {
   return pillars[clusters[cluster].pillar];
+}
+
+/** The closing link an article shows to its pillar page, in one language. */
+export function pillarLink(cluster: ClusterId, lang: Lang): ArticleLink {
+  return pillarOf(cluster).articleLink[lang];
 }

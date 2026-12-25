@@ -1,18 +1,20 @@
 ---
 import Icon from './Icon.astro';
-import { formatDate, readingTime, type BlogPost } from '../utils/blog';
+import { formatDate, postSlug, readingTime, type BlogPost } from '../utils/blog';
+import { useLang } from '../i18n';
 
 interface Props {
   post: BlogPost;
 }
 
 const { post } = Astro.props;
+const { lang, t, link } = useLang(Astro.url);
 const { title, description, pubDate, cover, coverAlt } = post.data;
 const minutes = readingTime(post.body);
 ---
 
 <article class="card card-hover group flex h-full flex-col overflow-hidden">
-  <a href={`/blog/${post.id}`} class="flex h-full flex-col" aria-label={title}>
+  <a href={link(`/blog/${postSlug(post)}`)} class="flex h-full flex-col" aria-label={title}>
     <div class="relative aspect-[16/9] overflow-hidden bg-navy">
       {
         cover ? (
@@ -38,14 +40,14 @@ const minutes = readingTime(post.body);
     </div>
     <div class="flex flex-1 flex-col p-6">
       <div class="flex items-center gap-3 text-xs font-medium text-slate/60">
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
         <span class="size-1 rounded-full bg-slate/30"></span>
-        <span class="flex items-center gap-1"><Icon name="clock" class="size-3.5" /> {minutes} min read</span>
+        <span class="flex items-center gap-1"><Icon name="clock" class="size-3.5" /> {minutes} {t('min read', 'λεπτά ανάγνωσης')}</span>
       </div>
       <h3 class="mt-3 text-xl leading-snug font-bold transition-colors group-hover:text-navy-soft">{title}</h3>
       <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate/70">{description}</p>
       <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-navy">
-        Read guide
+        {t('Read guide', 'Διαβάστε τον οδηγό')}
         <Icon name="arrow-right" class="size-4 transition-transform group-hover:translate-x-1" />
       </span>
     </div>

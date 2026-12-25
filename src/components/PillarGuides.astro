@@ -2,7 +2,8 @@
 import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
 import type { PillarId } from '../data/pillars';
-import { getPillarPosts } from '../utils/blog';
+import { getPillarPosts, postSlug } from '../utils/blog';
+import { useLang } from '../i18n';
 
 interface Props {
   pillar: PillarId;
@@ -11,7 +12,8 @@ interface Props {
 }
 
 const { pillar, title, subtitle } = Astro.props;
-const posts = (await getPillarPosts(pillar)).slice(0, 4);
+const { lang, link } = useLang(Astro.url);
+const posts = (await getPillarPosts(pillar, lang)).slice(0, 4);
 ---
 
 {
@@ -24,7 +26,7 @@ const posts = (await getPillarPosts(pillar)).slice(0, 4);
         <ul class="space-y-4 lg:col-span-8">
           {posts.map((post) => (
             <li>
-              <a href={`/blog/${post.id}`} class="card card-hover group flex items-center gap-5 p-6 sm:p-7">
+              <a href={link(`/blog/${postSlug(post)}`)} class="card card-hover group flex items-center gap-5 p-6 sm:p-7">
                 <span class="min-w-0 flex-1">
                   <span class="block font-display text-lg font-bold text-navy sm:text-xl">{post.data.title}</span>
                   <span class="mt-2 block text-sm leading-relaxed text-slate/70">{post.data.description}</span>
